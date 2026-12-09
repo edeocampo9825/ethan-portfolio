@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Harvey De Ocampo | Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">EthanDev.</a>
+
+      <div class="header-right">
+        <nav id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link active-page">Home</a></li>
+            <li><a href="projects.html" class="nav-link">Projects</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">Available for Opportunities</span>
+        <h1>Ethan Harvey De Ocampo</h1>
+        <p class="tagline">
+          Developer building clean desktop applications in C# and Java, and crafting responsive web interfaces with HTML and CSS.
+        </p>
+        <div class="hero-buttons">
+          <a href="projects.html" class="btn-solid">View Projects</a>
+          <a href="about.html" class="btn-outline">About Me</a>
+          <a href="contact.html" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="avatar-box">
+        <img src="assets/profile.jpg" alt="Ethan Harvey De Ocampo" onerror="this.style.display='none'; this.parentElement.textContent='Your Photo';" />
+      </div>
+    </section>
+
+    <!-- Scrollable Section 1: Core Focus -->
+    <section class="content-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">What I Do</div>
+          <h2>Core Development Areas</h2>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="card-kicker">01 • C# &amp; .NET 8.0</span>
+          <h3>Desktop Game Development</h3>
+          <p>Building interactive 2D games and Windows Forms desktop applications with structured turn logic, GDI+ sprite rendering, and responsive controls.</p>
+        </div>
+
+        <div class="info-card">
+          <span class="card-kicker">02 • Java</span>
+          <h3>Object-Oriented Software</h3>
+          <p>Designing modular Java programs grounded in clean OOP architecture, data structures, and maintainable problem solving.</p>
+        </div>
+
+        <div class="info-card">
+          <span class="card-kicker">03 • HTML &amp; CSS</span>
+          <h3>Clean Front-End Web</h3>
+          <p>Creating fast, accessible, and responsive multi-page websites with modern typography, clear hierarchy, and zero visual clutter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scrollable Section 2: Featured Build Spotlight -->
+    <section class="content-section">
+      <div class="spotlight-card">
+        <div class="spotlight-content">
+          <span class="badge">Featured Build</span>
+          <h2>MyGame — C# 1v1 Fighting Game</h2>
+          <p>
+            A Windows Forms fighting game built in C# (.NET 8.0) featuring Minjay vs. Ethan, 3-round match scoring, Basic/Special/Defend commands, and a live combat log.
+          </p>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">.NET 8.0</span>
+            <span class="tag">WinForms</span>
+            <span class="tag">Turn-Based</span>
+          </div>
+          <div class="hero-buttons">
+            <a href="assets/MyGame.zip" download="MyGame.zip" class="btn-solid">⬇ Download MyGame</a>
+            <a href="mygame.html" class="btn-outline">View Details</a>
+          </div>
+        </div>
+
+        <div class="spotlight-preview">
+          <img src="assets/mygame-preview.png" alt="MyGame C# 1v1 Fighting Game Preview" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Ethan Harvey De Ocampo</span>
+      <div class="footer-links">
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

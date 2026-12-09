@@ -1,0 +1,4 @@
+C:\Users\HP\Downloads\ConsoleApp1\MyGame\obj\Debug\net11.0-windows\MyGame.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\Downloads\ConsoleApp1\MyGame\obj\Debug\net11.0-windows\MyGame.AssemblyInfoInputs.cache
+C:\Users\HP\Downloads\ConsoleApp1\MyGame\obj\Debug\net11.0-windows\MyGame.AssemblyInfo.cs
+C:\Users\HP\Downloads\ConsoleApp1\MyGame\obj\Debug\net11.0-windows\MyGame.csproj.CoreCompileInputs.cache

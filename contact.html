@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Harvey De Ocampo | Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">EthanDev.</a>
+
+      <div class="header-right">
+        <nav id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="projects.html" class="nav-link">Projects</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link active-page">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-top" style="padding-bottom: 40px;">
+      <div class="section-label">Connect</div>
+      <h1 style="margin-bottom: 14px;">Contact &amp; Socials</h1>
+      <p style="color: var(--text-secondary); max-width: 620px; margin-bottom: 28px; font-size: 1.05rem;">
+        Have feedback on MyGame, want to collaborate on a beginner project, or just want to say hello? Send me an email or connect on my socials below.
+      </p>
+
+      <div class="contact-actions" style="margin-bottom: 32px;">
+        <a href="mailto:ethanharveydeocampo.1@gmail.com" class="btn-solid">Email Me Directly</a>
+        <button type="button" class="btn-outline" id="copyEmailBtnBottom">Copy Email Address</button>
+      </div>
+
+      <h2 style="margin-bottom: 14px; font-size: 1.2rem;">Social Profiles</h2>
+      <div class="contact-actions">
+        <!-- Replace # with your social profile links when ready -->
+        <a href="#" target="_blank" class="social-btn">GitHub</a>
+        <a href="#" target="_blank" class="social-btn">LinkedIn</a>
+        <a href="#" target="_blank" class="social-btn">Facebook / X</a>
+      </div>
+    </section>
+
+    <!-- Scrollable Quick Message Form & Availability -->
+    <section class="content-section">
+      <div class="contact-layout">
+        <form class="contact-form-card" id="contactForm">
+          <div class="section-label">Quick Note</div>
+          <h2 style="margin-bottom: 16px;">Send a Message</h2>
+
+          <div class="form-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" placeholder="Juan Dela Cruz" required />
+          </div>
+
+          <div class="form-group">
+            <label for="senderSubject">Subject</label>
+            <input type="text" id="senderSubject" placeholder="MyGame feedback / Collaboration" required />
+          </div>
+
+          <div class="form-group">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-solid">Prepare Email Draft</button>
+        </form>
+
+        <div class="info-card" style="align-self: start;">
+          <span class="card-kicker">Status • Open to Opportunities</span>
+          <h3>Availability &amp; Response Time</h3>
+          <p style="margin-bottom: 14px;">
+            Currently open to beginner coding collaborations, study groups, game feedback, and entry-level web or software projects.
+          </p>
+          <p>
+            <strong>Direct Email:</strong><br>
+            <span style="color: var(--accent);">ethanharveydeocampo.1@gmail.com</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Ethan Harvey De Ocampo</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

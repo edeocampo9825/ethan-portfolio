@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Harvey De Ocampo | Projects</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">EthanDev.</a>
+
+      <div class="header-right">
+        <nav id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="projects.html" class="nav-link active-page">Projects</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="projects-section page-top">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Portfolio</div>
+          <h1>My Projects</h1>
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="csharp">C#</button>
+          <button class="filter-btn" data-filter="java">Java</button>
+          <button class="filter-btn" data-filter="web">HTML / CSS</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- 01: MyGame (C# Fighting Game Project) -->
+        <article class="project-card" data-category="csharp">
+          <div class="project-preview">
+            <img src="assets/mygame-preview.png" alt="MyGame C# 1v1 Fighting Game Gameplay" />
+            <span class="preview-overlay-badge">01 • C# .NET 8.0</span>
+          </div>
+          <h3>MyGame</h3>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">.NET 8.0</span>
+            <span class="tag">WinForms</span>
+            <span class="tag">Turn-Based</span>
+          </div>
+          <p>A 1v1 turn-based fighting game built in C# (.NET 8.0 WinForms) featuring Minjay vs. Ethan, 3-round scoring, Basic/Special/Defend moves, and a live combat log.</p>
+          <div class="card-actions">
+            <a href="assets/MyGame.zip" download="MyGame.zip" class="play-btn">⬇ Download MyGame</a>
+            <a href="mygame.html" class="details-btn">Details</a>
+          </div>
+        </article>
+
+        <!-- 02: STI Notifier (Live Web App & GitHub Project) -->
+        <article class="project-card" data-category="web">
+          <div class="project-preview">
+            <img src="assets/sti-notifier-preview.png" alt="STI Notifier Web App Preview" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span class=\'pending-badge\'>02 • STI Notifier</span>');" />
+            <span class="preview-overlay-badge">02 • GitHub Pages</span>
+          </div>
+          <h3>STI Notifier</h3>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+          <p>A web-based notification utility built for STI updates and alerts, deployed live on GitHub Pages with full source code hosted on GitHub.</p>
+          <div class="card-actions">
+            <a href="https://edeocampo9825.github.io/sti-notifier/" target="_blank" rel="noopener noreferrer" class="play-btn">↗ Open Live App</a>
+            <a href="sti-notifier.html" class="details-btn">Details</a>
+          </div>
+        </article>
+
+        <!-- Pending Java Project Slot -->
+        <article class="project-card pending-card" data-category="java">
+          <div class="project-preview">
+            <span class="pending-badge">In Development</span>
+          </div>
+          <h3>Java Application (Coming Soon)</h3>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">OOP</span>
+            <span class="tag tag-wip">Pending</span>
+          </div>
+          <p>Currently building a Java project to practice object-oriented design, data structures, and desktop logic.</p>
+          <div class="card-actions">
+            <span class="status-text">Currently Coding...</span>
+            <button
+              type="button"
+              class="details-btn"
+              data-title="Upcoming Java Project"
+              data-desc="This slot is reserved for my upcoming Java desktop application. Check back soon for the project details and download."
+            >Details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Scrollable Development Roadmap / Build Log -->
+    <section class="content-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Build Log</div>
+          <h2>Current Development Roadmap</h2>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="timeline-status active-status">Live on GitHub Pages</span>
+          <h3>02 • STI Notifier — Deployed Web Application</h3>
+          <p>Published live at edeocampo9825.github.io/sti-notifier with source code maintained on GitHub.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-status active-status">Active Build</span>
+          <h3>01 • MyGame (C# .NET 8.0) — Combat Polish &amp; Move Balancing</h3>
+          <p>Refining Basic, Special, and Defend damage scaling in GameLogic.cs and updating the downloadable MyGame.zip archive.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-status">Up Next</span>
+          <h3>Java Desktop Application</h3>
+          <p>Designing a structured Java utility focused on clean class architecture and file handling.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Ethan Harvey De Ocampo</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Modal for Pending Slots -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalDesc">Project description goes here.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
