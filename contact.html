@@ -33,62 +33,63 @@
   </header>
 
   <main class="container">
-    <section class="page-top" style="padding-bottom: 40px;">
-      <div class="section-label">Connect</div>
-      <h1 style="margin-bottom: 14px;">Contact &amp; Socials</h1>
-      <p style="color: var(--text-secondary); max-width: 620px; margin-bottom: 28px; font-size: 1.05rem;">
-        Have feedback on MyGame, want to collaborate on a beginner project, or just want to say hello? Send me an email or connect on my socials below.
-      </p>
-
-      <div class="contact-actions" style="margin-bottom: 32px;">
-        <a href="mailto:ethanharveydeocampo.1@gmail.com" class="btn-solid">Email Me Directly</a>
-        <button type="button" class="btn-outline" id="copyEmailBtnBottom">Copy Email Address</button>
+    <section class="page-top">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Connect</div>
+          <h1>Get in Touch</h1>
+        </div>
       </div>
 
-      <h2 style="margin-bottom: 14px; font-size: 1.2rem;">Social Profiles</h2>
-      <div class="contact-actions">
-        <!-- Replace # with your social profile links when ready -->
-        <a href="#" target="_blank" class="social-btn">GitHub</a>
-        <a href="#" target="_blank" class="social-btn">LinkedIn</a>
-        <a href="#" target="_blank" class="social-btn">Facebook / X</a>
-      </div>
-    </section>
-
-    <!-- Scrollable Quick Message Form & Availability -->
-    <section class="content-section">
       <div class="contact-layout">
-        <form class="contact-form-card" id="contactForm">
-          <div class="section-label">Quick Note</div>
-          <h2 style="margin-bottom: 16px;">Send a Message</h2>
-
-          <div class="form-group">
-            <label for="senderName">Your Name</label>
-            <input type="text" id="senderName" placeholder="Juan Dela Cruz" required />
-          </div>
-
-          <div class="form-group">
-            <label for="senderSubject">Subject</label>
-            <input type="text" id="senderSubject" placeholder="MyGame feedback / Collaboration" required />
-          </div>
-
-          <div class="form-group">
-            <label for="senderMessage">Message</label>
-            <textarea id="senderMessage" rows="4" placeholder="Write your message here..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-solid">Prepare Email Draft</button>
-        </form>
-
-        <div class="info-card" style="align-self: start;">
-          <span class="card-kicker">Status • Open to Opportunities</span>
-          <h3>Availability &amp; Response Time</h3>
-          <p style="margin-bottom: 14px;">
-            Currently open to beginner coding collaborations, study groups, game feedback, and entry-level web or software projects.
+        <!-- Direct Message Form -->
+        <div class="contact-form-card">
+          <h3 style="margin-bottom: 6px;">Send a Message</h3>
+          <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 20px;">
+            Have a question about my projects, school collaborations, or coding work? Feel free to reach out.
           </p>
-          <p>
-            <strong>Direct Email:</strong><br>
-            <span style="color: var(--accent);">ethanharveydeocampo.1@gmail.com</span>
-          </p>
+
+          <form id="contactForm" action="mailto:ethanharveydeocampo.1@gmail.com" method="post" enctype="text/plain">
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="Name" placeholder="Juan Dela Cruz" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="Email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="Message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-solid">Send Email</button>
+          </form>
+        </div>
+
+        <!-- Direct Contact & Social Links -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="info-card">
+            <span class="card-kicker">DIRECT EMAIL</span>
+            <h3>ethanharveydeocampo.1@gmail.com</h3>
+            <p style="margin-bottom: 16px;">Best for project inquiries, feedback, or collaboration.</p>
+            <div class="contact-actions">
+              <a href="mailto:ethanharveydeocampo.1@gmail.com" class="btn-solid">Email Me</a>
+              <button type="button" class="btn-outline" id="copyEmailBtn" data-email="ethanharveydeocampo.1@gmail.com">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="card-kicker">PROFILES &amp; LOCATION</span>
+            <h3>Taguig City, Metro Manila</h3>
+            <p style="margin-bottom: 16px;">2nd Year BSCS Student • University of Makati (UMak)</p>
+            <div class="contact-actions">
+              <a href="https://github.com/edeocampo9825" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+              <a href="https://www.facebook.com/ethanmapagmahal12345" target="_blank" rel="noopener noreferrer" class="social-btn">Facebook</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -96,7 +97,7 @@
 
   <footer class="site-footer">
     <div class="container footer-wrap">
-      <span>© 2026 Ethan Harvey De Ocampo</span>
+      <span>© 2026 Ethan Harvey De Ocampo • Taguig City</span>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
@@ -105,8 +106,7 @@
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <div class="toast" id="toast">Email copied to clipboard!</div>
 
   <script src="script.js"></script>
 </body>
