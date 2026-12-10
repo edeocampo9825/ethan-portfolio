@@ -1,5 +1,5 @@
 :root {
-  /* Light Mode — Option 4: Warm Sand, Olive-Charcoal Ink & Terracotta */
+  /* Light Mode — Warm Sand, Olive-Charcoal Ink & Terracotta */
   --bg-main: #f4f1ea;
   --bg-surface: #faf8f4;
   --bg-subtle: #e8e3d8;
@@ -38,7 +38,7 @@
 }
 
 [data-theme="dark"] {
-  /* Dark Mode — Option 4: Deep Olive-Black, Warm Parchment & Muted Terracotta */
+  /* Dark Mode — Deep Olive-Black, Warm Parchment & Muted Terracotta */
   --bg-main: #121411;
   --bg-surface: #181b17;
   --bg-subtle: #212520;
@@ -109,11 +109,13 @@ a {
    LIQUID GLASS PILL ENGINE & SPRING PHYSICS
    ========================================================= */
 .theme-toggle,
+.cmd-icon-btn,
 .btn-solid,
 .btn-outline,
 .social-btn,
 .play-btn,
-.details-btn {
+.details-btn,
+.back-to-top {
   position: relative;
   overflow: hidden;
   border-radius: 999px;
@@ -128,6 +130,7 @@ a {
 }
 
 .theme-toggle::before,
+.cmd-icon-btn::before,
 .btn-solid::before,
 .btn-outline::before,
 .social-btn::before,
@@ -146,6 +149,7 @@ a {
 }
 
 .theme-toggle:hover::before,
+.cmd-icon-btn:hover::before,
 .btn-solid:hover::before,
 .btn-outline:hover::before,
 .social-btn:hover::before,
@@ -154,7 +158,7 @@ a {
   left: 140%;
 }
 
-/* Header & Unified Group Pill Navigation */
+/* Header & Centered Unified Group Pill Navigation */
 header {
   border-bottom: 1px solid var(--border-subtle);
   padding: 14px 0;
@@ -168,6 +172,7 @@ header {
 }
 
 .nav-wrap {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -188,7 +193,15 @@ header {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (min-width: 861px) {
+  .header-right nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .menu-toggle {
@@ -289,14 +302,52 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   background: var(--accent-soft);
 }
 
-/* Standalone Liquid-Glass Theme Toggle Pill */
-.theme-toggle {
+/* Compact Circular Search Icon Button Beside Theme Toggle */
+.cmd-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   background: var(--glass-bg);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow:
+    0 4px 16px rgba(28, 30, 26, 0.05),
+    inset 0 1px 1px var(--glass-border);
+}
+
+.cmd-icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cmd-icon-btn:hover {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-outer-border);
+  color: var(--accent);
+  box-shadow: var(--glass-shadow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Standalone Liquid-Glass Theme Toggle Pill */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 9px 16px;
+  padding: 8px 15px;
   border-radius: 999px;
   cursor: pointer;
   box-shadow:
@@ -312,13 +363,137 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   transform: translateY(-2px) scale(1.03);
 }
 
+.cmd-kbd {
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* =========================================================
+   CTRL+K COMMAND PALETTE MODAL
+   ========================================================= */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 20, 17, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 20px 20px;
+  z-index: 70;
+}
+
+.cmd-backdrop.open {
+  display: flex;
+  animation: fadeBackdrop 0.18s ease;
+}
+
+.cmd-modal {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-surface);
+  border: 1px solid var(--glass-outer-border);
+  border-radius: 20px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  animation: popModal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.cmd-input-wrap input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+}
+
+.cmd-list {
+  list-style: none;
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cmd-item span.cmd-hint {
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   LIVE STATUS STRIPS ("CURRENTLY BUILDING" & GITHUB SYNC)
+   ========================================================= */
+.status-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f9e44;
+  box-shadow: 0 0 0 3px rgba(47, 158, 68, 0.2);
+  flex-shrink: 0;
+}
+
+.status-dot.wip {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 /* Hero */
 .hero {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 48px;
-  padding: 76px 0 64px;
+  padding: 72px 0 60px;
 }
 
 .badge {
@@ -344,7 +519,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   font-size: 1.12rem;
   color: var(--text-secondary);
   max-width: 560px;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .hero-buttons, .contact-actions {
@@ -357,6 +532,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 11px 24px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -495,7 +671,8 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   background: var(--bg-subtle);
 }
 
-.spotlight-preview img {
+.spotlight-preview img,
+.spotlight-preview video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -548,7 +725,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   font-size: 0.93rem;
 }
 
-/* Contact Form */
+/* Contact Form & Inline Status Banner */
 .contact-layout {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -592,7 +769,23 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   border-color: var(--accent);
 }
 
-/* Footer */
+.form-status-banner {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(47, 158, 68, 0.14);
+  border: 1px solid rgba(47, 158, 68, 0.35);
+  color: #2b8a3e;
+}
+
+.form-status-banner.show {
+  display: block;
+}
+
+/* Footer & Floating Back to Top (Bottom-Left) */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
   padding: 28px 0;
@@ -615,6 +808,40 @@ nav ul:not(.has-indicator) .nav-link.active-page {
 
 .footer-links a:hover {
   color: var(--accent);
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  z-index: 45;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  border-color: var(--glass-outer-border);
+  color: var(--accent);
+  transform: translateY(-3px);
 }
 
 /* Subpages & Projects */
@@ -686,7 +913,6 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   color: var(--accent);
 }
 
-/* auto-fill prevents a single filtered card from stretching across all 3 columns */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -717,7 +943,6 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   border-style: dashed;
 }
 
-/* 16:9 aspect ratio preserves the full game HUD & combat log without cropping */
 .project-preview {
   position: relative;
   width: 100%;
@@ -733,7 +958,8 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   overflow: hidden;
 }
 
-.project-preview img {
+.project-preview img,
+.project-preview video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -741,7 +967,8 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-card:hover .project-preview img {
+.project-card:hover .project-preview img,
+.project-card:hover .project-preview video {
   transform: scale(1.05);
 }
 
@@ -857,7 +1084,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
 }
 
 /* =========================================================
-   CONCEPT E: PROJECT DETAILS & SPECS PAGE (mygame.html)
+   CONCEPT E: PROJECT DETAILS & SPECS PAGE
    ========================================================= */
 .dossier-shell {
   background: var(--bg-surface);
@@ -1012,6 +1239,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
 
 .dossier-table-wrap {
   padding: 22px 24px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .dossier-table {
@@ -1045,6 +1273,52 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   font-weight: 600;
 }
 
+/* Under the Hood Code Snippet Block */
+.code-snippet-box {
+  margin: 22px 24px;
+  background: #161815;
+  color: #ece9e2;
+  border: 1px solid #2b2f29;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.code-snippet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #1e211c;
+  border-bottom: 1px solid #2b2f29;
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  color: #9c9e96;
+}
+
+.code-copy-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ece9e2;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.code-snippet-box pre {
+  padding: 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
 .dossier-right {
   padding: 24px;
   display: flex;
@@ -1065,6 +1339,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: #121411;
+  cursor: zoom-in;
 }
 
 .dossier-img-frame img {
@@ -1103,7 +1378,42 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   color: var(--text-primary);
 }
 
-/* Skills Pills */
+/* Categorized Skill Matrix & Pills */
+.skill-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.skill-row {
+  margin-bottom: 14px;
+}
+
+.skill-row:last-child {
+  margin-bottom: 0;
+}
+
+.skill-row-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.skill-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
 .skills-list {
   display: flex;
   flex-wrap: wrap;
@@ -1128,7 +1438,7 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   transform: translateY(-2px);
 }
 
-/* Modals (Pending Project Info) */
+/* Modals (Pending Project Info & Image Lightbox) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1157,6 +1467,25 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   width: 100%;
   position: relative;
   animation: popModal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox-box {
+  max-width: 880px;
+  padding: 20px;
+}
+
+.lightbox-box img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  display: block;
+}
+
+.lightbox-caption {
+  margin-top: 12px;
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 
 @keyframes fadeBackdrop {
@@ -1240,6 +1569,37 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   transform: translateY(0);
 }
 
+/* Print-Optimized Dossier Stylesheet (Ctrl + P) */
+@media print {
+  header,
+  .site-footer,
+  .back-to-top,
+  .theme-toggle,
+  .cmd-icon-btn,
+  .dossier-back,
+  .dossier-download-btn,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .dossier-shell,
+  .info-card,
+  .spotlight-card {
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+  }
+}
+
 /* Mobile Responsive */
 @media (max-width: 860px) {
   .dossier-body {
@@ -1248,6 +1608,31 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   .dossier-left {
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
+  }
+  .menu-toggle {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 20px;
+  }
+  nav.open {
+    display: block;
+  }
+  nav ul {
+    flex-direction: column;
+    border-radius: 24px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .nav-glass-indicator {
+    display: none;
   }
 }
 
@@ -1287,30 +1672,5 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   }
   .dossier-spec-col:last-child {
     border-bottom: none;
-  }
-  .menu-toggle {
-    display: block;
-  }
-  nav {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background: var(--bg-surface);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 20px;
-  }
-  nav.open {
-    display: block;
-  }
-  nav ul {
-    flex-direction: column;
-    border-radius: 24px;
-    padding: 12px;
-    gap: 8px;
-  }
-  .nav-glass-indicator {
-    display: none;
   }
 }

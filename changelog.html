@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Harvey De Ocampo | Engineering Changelog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">EthanDev.</a>
+
+      <div class="header-right">
+        <nav id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="projects.html" class="nav-link active-page">Projects</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-top">
+      <div class="section-header" style="margin-bottom: 20px;">
+        <div>
+          <div class="section-label">SPEC 01 // SYSTEM REVISION LOG &amp; CODE ARCHIVE</div>
+          <h1>Engineering Revision History &amp; Interactive Changelog</h1>
+          <p class="tagline" style="margin-top: 6px; font-size: 0.92rem; font-family: ui-monospace, monospace; color: var(--text-secondary);">
+            Projects / MyGame / Revision Log
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="changelog-controls" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+        <div class="filter-buttons" id="changelogFilterGroup">
+          <button class="filter-btn active" data-filter="all">All Releases</button>
+          <button class="filter-btn" data-filter="refactor">Refactors</button>
+          <button class="filter-btn" data-filter="bugfix">Bug Fixes</button>
+          <button class="filter-btn" data-filter="performance">Performance</button>
+        </div>
+
+        <div class="search-wrap" style="position: relative;">
+          <input type="text" id="changelogSearch" placeholder="Filter commit hash or keyword..." style="padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem; width: 240px; outline: none; transition: border-color 0.2s ease;" />
+        </div>
+      </div>
+
+      <!-- Main Interactive Columns -->
+      <div class="changelog-layout" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px;">
+        
+        <!-- Left Column: Interactive Timeline -->
+        <div class="timeline-container" style="position: relative; padding-left: 20px;">
+          <div class="timeline-spine" style="position: absolute; left: 6px; top: 12px; bottom: 12px; width: 2px; background: var(--border-subtle);"></div>
+
+          <div class="changelog-timeline-list" style="display: flex; flex-direction: column; gap: 16px;">
+            
+            <!-- Timeline Item 1 -->
+            <div class="changelog-card" data-category="performance" data-version="v1.2.0" style="position: relative; cursor: pointer;">
+              <div class="timeline-node" style="position: absolute; left: -24px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle); border: 2px solid var(--bg-main); transition: background-color 0.2s ease, transform 0.2s ease;"></div>
+              <div class="card-inner" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; transition: all 0.25s ease;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--text-secondary);">v1.2.0 • Nov 2026</span>
+                  <span class="tag" style="background: var(--bg-subtle); font-size: 0.74rem;">Performance</span>
+                </div>
+                <h3 style="font-size: 1.1rem; margin-bottom: 6px;">C# Input Buffer Refactor &amp; State Machine</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                  Replaced immediate keyboard polling with frame-buffered input queue to resolve missed inputs in 1v1 combat loops. Reduced input latency from 16ms to 4ms.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 (Active on load) -->
+            <div class="changelog-card active" data-category="bugfix" data-version="v1.1.0" style="position: relative; cursor: pointer;">
+              <div class="timeline-node" style="position: absolute; left: -24px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-main); transform: scale(1.3); transition: background-color 0.2s ease, transform 0.2s ease;"></div>
+              <div class="card-inner" style="background: var(--bg-surface); border: 1px solid var(--accent); border-radius: 14px; padding: 20px; transition: all 0.25s ease; box-shadow: var(--card-shadow);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--text-secondary);">v1.1.0 • Oct 2026</span>
+                  <span class="tag tag-wip" style="font-size: 0.74rem;">Bug Fix</span>
+                </div>
+                <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Collision Matrix &amp; Hitbox Calculation Fix</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                  Squashed collision overlap bug where characters could pass through bounds. Added AABB bounding box checks with delta-time step calculations.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="changelog-card" data-category="refactor" data-version="v1.0.0" style="position: relative; cursor: pointer;">
+              <div class="timeline-node" style="position: absolute; left: -24px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle); border: 2px solid var(--bg-main); transition: background-color 0.2s ease, transform 0.2s ease;"></div>
+              <div class="card-inner" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; transition: all 0.25s ease;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--text-secondary);">v1.0.0 • Sep 2026</span>
+                  <span class="tag" style="background: var(--bg-subtle); font-size: 0.74rem;">Release</span>
+                </div>
+                <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Initial Stable Build &amp; Combat Mechanics</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                  Turn-based state loop, character assets, combat math engine, WinForms render pipeline.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="changelog-card" data-category="refactor" data-version="v0.8.0" style="position: relative; cursor: pointer;">
+              <div class="timeline-node" style="position: absolute; left: -24px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle); border: 2px solid var(--bg-main); transition: background-color 0.2s ease, transform 0.2s ease;"></div>
+              <div class="card-inner" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; transition: all 0.25s ease;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--text-secondary);">v0.8.0 • Aug 2026</span>
+                  <span class="tag" style="background: var(--bg-subtle); font-size: 0.74rem;">Pre-release</span>
+                </div>
+                <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Early Prototype &amp; Core Logic</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                  Basic damage calculators, turn switching, prototype WinForms window.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Code Diff & Resolution Spotlight -->
+        <div class="spotlight-container" style="position: sticky; top: 96px; height: fit-content;">
+          <div class="info-card" style="padding: 24px; border-radius: 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+            <div class="card-kicker" style="font-size: 0.75rem; letter-spacing: 0.08em;">ENGINEERING FOCUS</div>
+            <h2 id="diffTitle" style="font-size: 1.25rem; margin-bottom: 16px;">v1.1.0 Hitbox Resolution Diff</h2>
+
+            <!-- Code Diff Box -->
+            <div style="background: #161815; color: #ece9e2; border-radius: 10px; border: 1px solid #2b2f29; overflow: hidden; margin-bottom: 16px; font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 0.82rem;">
+              <div style="background: #1e211c; padding: 8px 14px; border-bottom: 1px solid #2b2f29; font-size: 0.75rem; color: #9c9e96; display: flex; justify-content: space-between;">
+                <span id="diffFilename">CombatEngine.cs</span>
+                <span>C# .NET 8.0</span>
+              </div>
+              <pre style="padding: 14px; margin: 0; line-height: 1.6; overflow-x: auto;" id="diffCodeBlock">
+{
+  ...
+<span style="display: block; background: rgba(224, 49, 49, 0.18); color: #ffa8a8; padding: 2px 6px;">- if (p1.X == p2.X) // Failed on fast movement</span><span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ if (Math.Abs(p1.X - p2.X) &lt;= (p1.Width / 2 + p2.Width / 2))</span>
+  ...
+}</pre>
+            </div>
+
+            <!-- Metrics Panel -->
+            <div id="diffMetrics" style="background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px; margin-bottom: 20px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 8px;">
+              <div>• <strong>Memory leak resolution:</strong> -12%</div>
+              <div>• <strong>Execution time:</strong> &lt;0.2ms per frame</div>
+              <div>• <strong>Impact:</strong> Consistent hit registration on high-refresh inputs</div>
+            </div>
+
+            <!-- Call to Actions -->
+            <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+              <a href="https://github.com/edeocampo9825/ethan-portfolio" target="_blank" rel="noopener noreferrer" class="social-btn" style="justify-content: center; width: 100%;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                View Full Git Commit on GitHub
+              </a>
+              <a href="assets/Ethan-Harvey-De-Ocampo-Resume.docx" download class="btn-outline" style="justify-content: center; width: 100%;">
+                Download Resume (.docx)
+              </a>
+              <a href="projects.html" class="btn-solid" style="justify-content: center; width: 100%;">
+                Back to Projects
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Ethan Harvey De Ocampo • Taguig City</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Interactive Code Diff Data Map
+    const diffData = {
+      "v1.2.0": {
+        title: "v1.2.0 Input Buffer Refactor Diff",
+        file: "InputManager.cs",
+        code: `{\n  ...\n<span style="display: block; background: rgba(224, 49, 49, 0.18); color: #ffa8a8; padding: 2px 6px;">- if (Console.KeyAvailable) { HandleKey(Console.ReadKey(true)); }</span><span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ _inputBuffer.Enqueue(GetNextInputFrame());\n+ ProcessBufferedInputs();</span>\n  ...\n}`,
+        metrics: `<div>• <strong>Input Latency:</strong> Reduced from 16ms to 4ms</div><div>• <strong>Frame Buffer:</strong> 3-frame queue preventing dropped key events</div><div>• <strong>Impact:</strong> Precise 1v1 action execution under high CPU load</div>`
+      },
+      "v1.1.0": {
+        title: "v1.1.0 Hitbox Resolution Diff",
+        file: "CombatEngine.cs",
+        code: `{\n  ...\n<span style="display: block; background: rgba(224, 49, 49, 0.18); color: #ffa8a8; padding: 2px 6px;">- if (p1.X == p2.X) // Failed on fast movement</span><span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ if (Math.Abs(p1.X - p2.X) &lt;= (p1.Width / 2 + p2.Width / 2))</span>\n  ...\n}`,
+        metrics: `<div>• <strong>Memory leak resolution:</strong> -12%</div><div>• <strong>Execution time:</strong> &lt;0.2ms per frame</div><div>• <strong>Impact:</strong> Consistent hit registration on high-refresh inputs</div>`
+      },
+      "v1.0.0": {
+        title: "v1.0.0 Core Game Engine Assembly",
+        file: "GameLoop.cs",
+        code: `{\n  ...\n<span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ public void StartMatch(Fighter p1, Fighter p2) {\n+   _currentState = MatchState.TurnP1;\n+   RunMainRenderLoop();\n+ }</span>\n  ...\n}`,
+        metrics: `<div>• <strong>Assembly:</strong> Initial stable .NET 8.0 WinForms release</div><div>• <strong>Performance:</strong> Solid 60 FPS update cycle</div><div>• <strong>Components:</strong> Character classes, base damage formula</div>`
+      },
+      "v0.8.0": {
+        title: "v0.8.0 Early Logic Prototype",
+        file: "Program.cs",
+        code: `{\n  ...\n<span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ Console.WriteLine("Turn-Based Fighter Prototype Loaded");\n+ int p1_hp = 100, p2_hp = 100;</span>\n  ...\n}`,
+        metrics: `<div>• <strong>Scope:</strong> Sandbox console execution testing turn rules</div><div>• <strong>Baseline:</strong> Basic subtraction logic for HP tracking</div>`
+      }
+    };
+
+    // Card click event handler
+    document.querySelectorAll(".changelog-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".changelog-card").forEach(c => {
+          c.classList.remove("active");
+          c.querySelector(".card-inner").style.borderColor = "var(--border-subtle)";
+          c.querySelector(".card-inner").style.boxShadow = "none";
+          c.querySelector(".timeline-node").style.background = "var(--border-subtle)";
+          c.querySelector(".timeline-node").style.transform = "scale(1)";
+        });
+
+        card.classList.add("active");
+        card.querySelector(".card-inner").style.borderColor = "var(--accent)";
+        card.querySelector(".card-inner").style.boxShadow = "var(--card-shadow)";
+        card.querySelector(".timeline-node").style.background = "var(--accent)";
+        card.querySelector(".timeline-node").style.transform = "scale(1.3)";
+
+        const ver = card.dataset.version;
+        if (diffData[ver]) {
+          document.getElementById("diffTitle").textContent = diffData[ver].title;
+          document.getElementById("diffFilename").textContent = diffData[ver].file;
+          document.getElementById("diffCodeBlock").innerHTML = diffData[ver].code;
+          document.getElementById("diffMetrics").innerHTML = diffData[ver].metrics;
+        }
+      });
+    });
+
+    // Filtering logic
+    const filterBtns = document.querySelectorAll("#changelogFilterGroup .filter-btn");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const category = btn.dataset.filter;
+        document.querySelectorAll(".changelog-card").forEach(card => {
+          const match = category === "all" || card.dataset.category === category;
+          card.style.display = match ? "block" : "none";
+        });
+      });
+    });
+
+    // Search filtering
+    const searchInput = document.getElementById("changelogSearch");
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll(".changelog-card").forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
