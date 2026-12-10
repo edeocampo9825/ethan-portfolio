@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" id="colorSchemeMeta" />
   <title>Ethan Harvey De Ocampo | Projects</title>
+  <script>
+    if ((localStorage.getItem("portfolio-theme") || "light") === "dark") {
+      document.getElementById("colorSchemeMeta").content = "dark";
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.style.backgroundColor = "#121411";
+    }
+  </script>
+  <style>
+    html[data-theme="dark"], html[data-theme="dark"] body {
+      background-color: #121411 !important;
+      color: #ece9e2;
+    }
+  </style>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
