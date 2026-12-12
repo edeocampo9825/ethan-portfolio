@@ -1913,3 +1913,46 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   .featured-project-card:hover,
   .highlight-card:hover { transform: none; }
 }
+
+/* Education timeline — uniform 54px school-logo frames */
+.school-timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.school-logo-frame {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.school-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.school-logo-fallback {
+  display: inline;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: center;
+}
+
+.school-heading-copy {
+  min-width: 0;
+}
