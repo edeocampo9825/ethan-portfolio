@@ -34,5 +34,8 @@ Keep your original `assets/` and `images/` folders when copying these updated so
 No server-side form service was configured in the source you provided. The updated form therefore opens the visitor's default email app with a prefilled draft. The visitor must press Send in that email app. For direct website submissions without opening an email app, connect a form backend/service later.
 
 
-PROJECTS PAGE CORRECTION
-The Projects page now displays all six original project entries: MyGame, STI Notifier, Java Inventory System, Upcoming Web Project, C# Desktop Utility, and Upcoming Project (R&D). Placeholder projects remain visibly labelled by status. A Research filter is also included.
+PREVIEW IMAGE FIX
+The Home, Projects, MyGame, and STI Notifier pages now use uniquely named clean preview files:
+- assets/mygame-preview-clean.webp
+- assets/sti-notifier-preview-clean.webp
+These avoid accidentally loading older preview files from an earlier local project copy. Copy the complete assets folder when updating.

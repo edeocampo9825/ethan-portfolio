@@ -980,8 +980,14 @@ nav ul:not(.has-indicator) .nav-link.active-page {
 
 .preview-overlay-badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
+  bottom: auto;
+  right: auto;
+  width: fit-content;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
   background: rgba(18, 20, 17, 0.76);
   color: #ece9e2;
   backdrop-filter: blur(8px);
@@ -989,8 +995,11 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 4px 11px;
+  line-height: 1.2;
+  padding: 5px 12px;
   border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
 }
 
 .pending-badge {
@@ -1681,7 +1690,6 @@ nav ul:not(.has-indicator) .nav-link.active-page {
   }
 }
 
-
 /* =========================================================
    ETHANDEV. PORTFOLIO ENHANCEMENTS
    New sections use the existing warm sand / terracotta tokens.
@@ -1745,7 +1753,16 @@ nav ul:not(.has-indicator) .nav-link.active-page {
 }
 
 .featured-project-card:hover .featured-project-image img { transform: scale(1.035); }
-.featured-project-image .preview-overlay-badge { position: absolute; left: 14px; bottom: 14px; }
+
+.featured-project-image .preview-overlay-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  bottom: auto;
+  right: auto;
+  width: fit-content;
+  height: auto;
+}
 
 .featured-project-body { padding: 22px; }
 .featured-project-body h3 { font-size: 1.28rem; margin-bottom: 8px; }
