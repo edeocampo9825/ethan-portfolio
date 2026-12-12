@@ -33,6 +33,7 @@
             <li><a href="index.html" class="nav-link active-page">Home</a></li>
             <li><a href="projects.html" class="nav-link">Projects</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="highlights.html" class="nav-link">Highlights</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -50,10 +51,10 @@
   <main class="container">
     <section class="hero">
       <div class="hero-text">
-        <span class="badge">Available for Opportunities</span>
+        <span class="badge">BSCS Student · Student Leader · Developer</span>
         <h1>Ethan Harvey De Ocampo</h1>
         <p class="tagline">
-          2nd-year Computer Science student at the <strong>University of Makati</strong> and student leader crafting fast web apps, Java systems, and C# desktop games. Turning ideas into clean, working software.
+          I’m a 2nd-year Computer Science student at the <strong>University of Makati</strong> and VP for External Affairs of the UMak Computer Society. I build practical projects with C#, Java, HTML, CSS, and JavaScript—turning classroom concepts into working applications.
         </p>
         <div class="hero-buttons">
           <a href="projects.html" class="btn-solid">View Projects</a>
@@ -97,30 +98,96 @@
       </div>
     </section>
 
-    <!-- Scrollable Section 2: Featured Build Spotlight -->
+    <!-- Selected Projects -->
     <section class="content-section">
-      <div class="spotlight-card">
-        <div class="spotlight-content">
-          <span class="badge">Featured Build</span>
-          <h2>MyGame — C# 1v1 Fighting Game</h2>
-          <p>
-            A Windows Forms fighting game built in C# (.NET 8.0) featuring Minjay vs. Ethan, 3-round match scoring, Basic/Special/Defend commands, and a live combat log.
-          </p>
-          <div class="tags">
-            <span class="tag">C#</span>
-            <span class="tag">.NET 8.0</span>
-            <span class="tag">WinForms</span>
-            <span class="tag">Turn-Based</span>
-          </div>
-          <div class="hero-buttons">
-            <a href="assets/MyGame.zip" download="MyGame.zip" class="btn-solid">⬇ Download MyGame</a>
-            <a href="mygame.html" class="btn-outline">View Details</a>
-          </div>
+      <div class="section-header">
+        <div>
+          <div class="section-label">Selected Work</div>
+          <h2>Projects I’ve Built</h2>
+          <p class="section-description">A closer look at my current desktop and web projects.</p>
         </div>
+        <a href="projects.html" class="text-link">View all projects <span aria-hidden="true">→</span></a>
+      </div>
 
-        <div class="spotlight-preview">
-          <img src="assets/mygame-preview.png" alt="MyGame C# 1v1 Fighting Game Preview" />
+      <div class="featured-project-grid">
+        <article class="featured-project-card">
+          <a class="featured-project-image" href="mygame.html" aria-label="View MyGame project details">
+            <img src="assets/mygame-preview.png" alt="MyGame C# turn-based fighting game preview" loading="lazy" />
+            <span class="preview-overlay-badge">C# · .NET 8.0 · WinForms</span>
+          </a>
+          <div class="featured-project-body">
+            <span class="card-kicker">01 / DESKTOP APPLICATION</span>
+            <h3>MyGame</h3>
+            <p>A 1v1 turn-based fighting game with Basic, Special, and Defend actions, three-round scoring, health bars, and a live combat log.</p>
+            <div class="tags">
+              <span class="tag">C#</span><span class="tag">.NET 8.0</span><span class="tag">WinForms</span>
+            </div>
+            <div class="card-actions">
+              <a href="mygame.html" class="details-btn">Explore project</a>
+              <a href="assets/MyGame.zip" download="MyGame.zip" class="play-btn">Download</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="featured-project-card">
+          <a class="featured-project-image" href="sti-notifier.html" aria-label="View STI Notifier project details">
+            <img src="assets/sti-notifier-preview.png" alt="STI Notifier browser application preview" loading="lazy" />
+            <span class="preview-overlay-badge">HTML · CSS · JavaScript</span>
+          </a>
+          <div class="featured-project-body">
+            <span class="card-kicker">02 / WEB APPLICATION</span>
+            <h3>STI Notifier</h3>
+            <p>A browser-based utility for tracking STI notices, schedules, and reminders, published on GitHub Pages.</p>
+            <div class="tags">
+              <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="card-actions">
+              <a href="sti-notifier.html" class="details-btn">Explore project</a>
+              <a href="https://edeocampo9825.github.io/sti-notifier/" target="_blank" rel="noopener noreferrer" class="play-btn">Open live app ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Practical Development Approach -->
+    <section class="content-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">My Approach</div>
+          <h2>From Idea to Working Project</h2>
+          <p class="section-description">A simple workflow for keeping projects focused and understandable.</p>
         </div>
+      </div>
+      <div class="approach-grid">
+        <article class="approach-card">
+          <span class="approach-number">01</span>
+          <h3>Understand</h3>
+          <p>Define the purpose of the project and the problem it should address.</p>
+        </article>
+        <article class="approach-card">
+          <span class="approach-number">02</span>
+          <h3>Plan</h3>
+          <p>Break the idea into features, screens, and smaller development tasks.</p>
+        </article>
+        <article class="approach-card">
+          <span class="approach-number">03</span>
+          <h3>Build &amp; Test</h3>
+          <p>Develop the core features, try different inputs, and fix issues as they appear.</p>
+        </article>
+        <article class="approach-card">
+          <span class="approach-number">04</span>
+          <h3>Improve</h3>
+          <p>Refine the interface, review the code, and document what changed.</p>
+        </article>
+      </div>
+      <div class="home-cta-panel">
+        <div>
+          <span class="card-kicker">BEYOND THE CODE</span>
+          <h3>Get to know my background and campus involvement.</h3>
+          <p>Explore my leadership roles, academic milestones, and recognitions.</p>
+        </div>
+        <a href="highlights.html" class="btn-solid">View Highlights</a>
       </div>
     </section>
   </main>
@@ -131,6 +198,7 @@
       <div class="footer-links">
         <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
+        <a href="highlights.html">Highlights</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>

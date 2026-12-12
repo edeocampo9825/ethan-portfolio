@@ -241,11 +241,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (contactForm) {
       contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        const name = document.getElementById("senderName")?.value.trim() || "";
+        const senderEmail = document.getElementById("senderEmail")?.value.trim() || "";
+        const subject = document.getElementById("senderSubject")?.value.trim() || "Portfolio inquiry";
+        const message = document.getElementById("senderMessage")?.value.trim() || "";
+
+        const body = [
+          `Name: ${name}`,
+          `Reply email: ${senderEmail}`,
+          "",
+          message
+        ].join("\n");
+
+        const mailtoUrl = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
         if (formBanner) {
+          formBanner.textContent = "Your email app should open with a prepared message. Review it and press Send to deliver it.";
           formBanner.classList.add("show");
         }
-        showToast("Message sent successfully!");
-        contactForm.reset();
+
+        showToast("Opening your email app...");
+        window.location.href = mailtoUrl;
       });
     }
 
@@ -532,6 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { label: "MyGame — 1v1 C# Fighter Dossier", hint: "Spec 01", action: () => navigateTo("mygame.html") },
     { label: "STI Notifier — Web Utility Dossier", hint: "Spec 02", action: () => navigateTo("sti-notifier.html") },
     { label: "About Me — UMak BSCS & Skills", hint: "about.html", action: () => navigateTo("about.html") },
+    { label: "Highlights — Leadership & Recognition", hint: "highlights.html", action: () => navigateTo("highlights.html") },
     { label: "Contact — Send a Message", hint: "contact.html", action: () => navigateTo("contact.html") },
     {
       label: "Copy Email Address",

@@ -33,6 +33,7 @@
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="projects.html" class="nav-link active-page">Projects</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="highlights.html" class="nav-link">Highlights</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -53,13 +54,16 @@
           <div class="section-label">Portfolio</div>
           <h1>My Projects</h1>
         </div>
-        <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="csharp">C#</button>
-          <button class="filter-btn" data-filter="java">Java</button>
-          <button class="filter-btn" data-filter="web">HTML / CSS</button>
+        <div class="filter-buttons" aria-label="Filter projects by technology or status">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="csharp" type="button">C#</button>
+          <button class="filter-btn" data-filter="java" type="button">Java</button>
+          <button class="filter-btn" data-filter="web" type="button">Web</button>
+          <button class="filter-btn" data-filter="research" type="button">Research</button>
         </div>
       </div>
+
+      <p class="section-description projects-intro">A look at my completed work, current development, and ideas in progress. Projects marked as in development or researching are placeholders for work that is still being planned or built.</p>A focused selection of finished projects and one active build. Each project is labelled by its current status.</p>
 
       <div class="projects-grid">
         <!-- 01: MyGame (C# Fighting Game Project) -->
@@ -114,15 +118,10 @@
             <span class="tag">CRUD</span>
             <span class="tag tag-wip">Pending</span>
           </div>
-          <p>An upcoming inventory management system built in Java featuring stock tracking, item categorization, and object-oriented record handling.</p>
+          <p>A Java project in development, planned around stock tracking, item categorization, and object-oriented record handling.</p>
           <div class="card-actions">
             <span class="status-text">Currently Coding...</span>
-            <button
-              type="button"
-              class="details-btn"
-              data-title="Java Inventory System"
-              data-desc="An upcoming Java-based inventory management application designed to handle product stock levels, item entries, updates, and structured reporting."
-            >Details</button>
+            <button type="button" class="details-btn" data-title="Java Inventory System" data-desc="An upcoming Java-based inventory management application designed to handle product stock levels, item entries, updates, and structured reporting.">Details</button>
           </div>
         </article>
 
@@ -141,16 +140,11 @@
           <p>A new responsive web application currently in design and development—stay tuned for the live deployment and source code.</p>
           <div class="card-actions">
             <span class="status-text">Coming Soon...</span>
-            <button
-              type="button"
-              class="details-btn"
-              data-title="Upcoming Web Project"
-              data-desc="This slot is reserved for an upcoming web project built with HTML, CSS, and JavaScript. Full details and a live link will be posted once deployed."
-            >Details</button>
+            <button type="button" class="details-btn" data-title="Upcoming Web Project" data-desc="This slot is reserved for an upcoming web project built with HTML, CSS, and JavaScript. Full details and a live link will be posted once deployed.">Details</button>
           </div>
         </article>
 
-        <!-- 05: Upcoming C# Utility -->
+        <!-- 05: Upcoming C# Desktop Utility -->
         <article class="project-card pending-card" data-category="csharp">
           <div class="project-preview">
             <span class="pending-badge">Upcoming Soon</span>
@@ -164,16 +158,11 @@
           <p>An upcoming C# desktop build focused on clean interface design, practical tools, and responsive Windows performance.</p>
           <div class="card-actions">
             <span class="status-text">Coming Soon...</span>
-            <button
-              type="button"
-              class="details-btn"
-              data-title="Upcoming C# Desktop Utility"
-              data-desc="Reserved for a future C# desktop application. Full specifications and downloadable files will be uploaded once ready."
-            >Details</button>
+            <button type="button" class="details-btn" data-title="Upcoming C# Desktop Utility" data-desc="Reserved for a future C# desktop application. Full specifications and downloadable files will be uploaded once ready.">Details</button>
           </div>
         </article>
 
-        <!-- 06: Unknown / Researching Upcoming Project -->
+        <!-- 06: Research and Development Project -->
         <article class="project-card pending-card" data-category="research">
           <div class="project-preview">
             <span class="pending-badge">Researching</span>
@@ -187,12 +176,7 @@
           <p>Currently researching problem spaces, tech stacks, and system architecture for an upcoming software build.</p>
           <div class="card-actions">
             <span class="status-text">Researching...</span>
-            <button
-              type="button"
-              class="details-btn"
-              data-title="Upcoming Project — Research Phase"
-              data-desc="This slot is reserved for an unannounced project currently in the research and exploration phase. Tech stack and features will be revealed soon."
-            >Details</button>
+            <button type="button" class="details-btn" data-title="Upcoming Project — Research Phase" data-desc="This slot is reserved for an unannounced project currently in the research and exploration phase. Tech stack and features will be revealed soon.">Details</button>
           </div>
         </article>
       </div>
@@ -203,21 +187,21 @@
       <div class="section-header">
         <div>
           <div class="section-label">Build Log</div>
-          <h2>Current Development Roadmap</h2>
+          <h2>Project Status &amp; Development Roadmap</h2>
         </div>
       </div>
 
       <div class="timeline-list">
         <div class="timeline-item">
-          <span class="timeline-status active-status">Live on GitHub Pages</span>
-          <h3>02 • STI Notifier — Deployed Web Application</h3>
-          <p>Published live at edeocampo9825.github.io/sti-notifier with source code maintained on GitHub.</p>
+          <span class="timeline-status active-status">Completed / Available</span>
+          <h3>01 • MyGame — C# .NET 8.0 Fighting Game</h3>
+          <p>A Windows Forms 1v1 fighting game with turn-based combat, three-round scoring, Basic/Special/Defend actions, and a live combat log.</p>
         </div>
 
         <div class="timeline-item">
-          <span class="timeline-status active-status">Active Build</span>
-          <h3>01 • MyGame (C# .NET 8.0) — Combat Polish &amp; Move Balancing</h3>
-          <p>Refining Basic, Special, and Defend damage scaling in GameLogic.cs and updating the downloadable MyGame.zip archive.</p>
+          <span class="timeline-status active-status">Live on GitHub Pages</span>
+          <h3>02 • STI Notifier — Deployed Web Application</h3>
+          <p>Published live at edeocampo9825.github.io/sti-notifier with source code maintained on GitHub.</p>
         </div>
 
         <div class="timeline-item">
@@ -227,9 +211,21 @@
         </div>
 
         <div class="timeline-item">
-          <span class="timeline-status">Planning &amp; Research</span>
-          <h3>04 – 06 • Upcoming Web Project &amp; R&amp;D Build</h3>
-          <p>Designing the next web application and researching concepts for the upcoming unannounced software project.</p>
+          <span class="timeline-status">In Planning</span>
+          <h3>04 • Upcoming Web Project</h3>
+          <p>Planning a responsive web application using HTML, CSS, and JavaScript. Details will be added when the project is ready to share.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-status">Upcoming</span>
+          <h3>05 • C# Desktop Utility</h3>
+          <p>Reserved for a future C#/.NET desktop tool focused on practical functionality and a clean Windows interface.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-status">Researching</span>
+          <h3>06 • Upcoming Project (R&amp;D)</h3>
+          <p>Exploring a problem area, suitable technologies, and possible system architecture for a future software project.</p>
         </div>
       </div>
     </section>
@@ -241,6 +237,7 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="highlights.html">Highlights</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>

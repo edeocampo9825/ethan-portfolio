@@ -1680,3 +1680,219 @@ nav ul:not(.has-indicator) .nav-link.active-page {
     border-bottom: none;
   }
 }
+
+
+/* =========================================================
+   ETHANDEV. PORTFOLIO ENHANCEMENTS
+   New sections use the existing warm sand / terracotta tokens.
+   ========================================================= */
+
+.section-description {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  max-width: 680px;
+  margin-top: 8px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: gap 0.2s ease;
+}
+
+.text-link:hover { gap: 12px; }
+
+.featured-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.featured-project-card {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.featured-project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.featured-project-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.featured-project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.featured-project-card:hover .featured-project-image img { transform: scale(1.035); }
+.featured-project-image .preview-overlay-badge { position: absolute; left: 14px; bottom: 14px; }
+
+.featured-project-body { padding: 22px; }
+.featured-project-body h3 { font-size: 1.28rem; margin-bottom: 8px; }
+.featured-project-body p {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  min-height: 74px;
+  margin-bottom: 14px;
+}
+.featured-project-body .tags { margin-bottom: 18px; }
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.approach-card {
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  background: var(--bg-surface);
+}
+
+.approach-number {
+  display: inline-block;
+  color: var(--accent);
+  font: 700 0.78rem ui-monospace, SFMono-Regular, Consolas, monospace;
+  margin-bottom: 12px;
+}
+
+.approach-card h3 { font-size: 1rem; margin-bottom: 7px; }
+.approach-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
+
+.home-cta-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 24px 26px;
+  background: var(--accent-soft);
+  border: 1px solid var(--glass-outer-border);
+  border-radius: 18px;
+}
+
+.home-cta-panel h3 { font-size: 1.15rem; margin: 2px 0 5px; }
+.home-cta-panel p { color: var(--text-secondary); font-size: 0.92rem; }
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skill-group-card {
+  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.skill-group-card h3 { font-size: 1rem; margin-bottom: 14px; }
+.skill-group-card .skills-list { gap: 8px; }
+.skill-group-card .skill-pill { padding: 7px 13px; font-size: 0.82rem; }
+
+.projects-intro { margin: -4px 0 22px; }
+.highlight-hero { grid-template-columns: 1.15fr 0.85fr; }
+
+.highlight-summary { display: grid; gap: 12px; }
+.highlight-summary-item {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.highlight-summary-item strong,
+.highlight-summary-item span:last-child { display: block; }
+.highlight-summary-item strong { font-size: 1.06rem; margin: 3px 0; }
+.highlight-summary-item span:last-child { color: var(--text-secondary); font-size: 0.88rem; }
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.highlight-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--card-shadow);
+}
+
+.highlight-index {
+  display: inline-block;
+  color: var(--accent);
+  font: 700 0.73rem ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.highlight-card h3 { font-size: 1.12rem; margin-bottom: 5px; }
+.highlight-card p { color: var(--text-secondary); font-size: 0.92rem; }
+.highlight-place { font-weight: 650; margin-bottom: 8px; }
+.highlight-award { min-height: 145px; }
+.highlights-cta { margin: 10px 0 56px; }
+.dossier-extra-section { margin-top: 10px; }
+.form-help-note { color: var(--text-secondary); font-size: 0.82rem; margin-top: 12px; line-height: 1.55; }
+.form-status-banner { line-height: 1.55; background: var(--accent-soft); border-color: var(--glass-outer-border); color: var(--accent); }
+
+@media (max-width: 900px) {
+  .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-groups { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .featured-project-grid,
+  .highlight-grid,
+  .highlight-hero { grid-template-columns: 1fr; }
+  .featured-project-body p { min-height: 0; }
+  .home-cta-panel { align-items: flex-start; flex-direction: column; }
+  .home-cta-panel > .hero-buttons { justify-content: flex-start; }
+  .section-header { align-items: flex-start; gap: 14px; flex-direction: column; }
+  .text-link { margin-top: 2px; }
+}
+
+@media (max-width: 520px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .featured-project-body, .highlight-card { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-project-card,
+  .featured-project-image img,
+  .approach-card,
+  .highlight-card,
+  .text-link { transition: none !important; }
+
+  .featured-project-card:hover,
+  .highlight-card:hover { transform: none; }
+}
