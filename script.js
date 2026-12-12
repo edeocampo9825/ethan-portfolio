@@ -544,16 +544,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const commands = [
-    { label: "Home — Overview", hint: "index.html", action: () => navigateTo("index.html") },
-    { label: "Projects — All Builds", hint: "projects.html", action: () => navigateTo("projects.html") },
-    { label: "MyGame — 1v1 C# Fighter Dossier", hint: "Spec 01", action: () => navigateTo("mygame.html") },
-    { label: "STI Notifier — Web Utility Dossier", hint: "Spec 02", action: () => navigateTo("sti-notifier.html") },
-    { label: "About Me — UMak BSCS & Skills", hint: "about.html", action: () => navigateTo("about.html") },
-    { label: "Highlights — Leadership & Recognition", hint: "highlights.html", action: () => navigateTo("highlights.html") },
-    { label: "Contact — Send a Message", hint: "contact.html", action: () => navigateTo("contact.html") },
+    { label: "Home — Overview", hint: "Page", action: () => navigateTo("index.html") },
+    { label: "Projects — All Builds", hint: "Page", action: () => navigateTo("projects.html") },
+    { label: "MyGame — 1v1 C# Fighter Dossier", hint: "Project 01", action: () => navigateTo("mygame.html") },
+    { label: "STI Notifier — Web Utility Dossier", hint: "Project 02", action: () => navigateTo("sti-notifier.html") },
+    { label: "About Me — UMak BSCS & Skills", hint: "Page", action: () => navigateTo("about.html") },
+    { label: "Highlights — Leadership & Recognition", hint: "Page", action: () => navigateTo("highlights.html") },
+    { label: "Contact — Send a Message", hint: "Page", action: () => navigateTo("contact.html") },
     {
       label: "Copy Email Address",
-      hint: EMAIL_ADDRESS,
+      hint: "Copy",
       action: () => {
         navigator.clipboard.writeText(EMAIL_ADDRESS);
         showToast("Email copied to clipboard!");
@@ -569,7 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       label: "Open GitHub Profile",
-      hint: "@edeocampo9825",
+      hint: "GitHub",
       action: () => window.open("https://github.com/edeocampo9825", "_blank", "noopener,noreferrer"),
     },
     {
