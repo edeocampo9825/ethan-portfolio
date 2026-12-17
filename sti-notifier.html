@@ -60,11 +60,11 @@
         <div class="dossier-index">02</div>
         <div class="dossier-title-block">
           <div class="dossier-title-row">
-            <h1>STI Notifier</h1>
+            <h1>STI eLMS Assignment Notifier</h1>
             <span class="dossier-stamp">PROJECT<br />DETAILS<br />&amp; SPECS</span>
           </div>
           <p class="dossier-subtitle">
-            A browser-based notification and reminder utility built for STI students to track announcements, schedules, and timely alerts—deployed live on GitHub Pages.
+            A cloud-encrypted Progressive Web App (PWA) built for STI students to sync private eLMS iCalendar feeds, track Manila-timezone deadlines, and receive push alerts—powered by GitHub Pages and Supabase Edge Functions.
           </p>
         </div>
       </div>
@@ -76,25 +76,26 @@
           <div class="dossier-spec-grid">
             <div class="dossier-spec-col">
               <div class="spec-heading">DEPLOYMENT</div>
-              <p class="spec-mono">GitHub Pages</p>
-              <p class="spec-sub">Static Web App<br />Zero Install</p>
+              <p class="spec-mono">GitHub Pages + Supabase</p>
+              <p class="spec-sub">Installable PWA<br />2-Hr Cloud Auto-Sync</p>
             </div>
 
             <div class="dossier-spec-col">
               <div class="spec-heading">CORE FILES</div>
               <ul class="spec-file-list">
                 <li>index.html</li>
-                <li>style.css</li>
-                <li>script.js</li>
+                <li>sw.js (v4)</li>
+                <li>manifest.json</li>
+                <li>calendar-sync/index.ts</li>
               </ul>
             </div>
 
             <div class="dossier-spec-col">
               <div class="spec-heading">CAPABILITIES</div>
               <ul class="spec-file-list">
-                <li>Alert Triggers</li>
-                <li>Update Tracking</li>
-                <li>Responsive UI</li>
+                <li>AES-GCM Feed Security</li>
+                <li>iCal &amp; HTML Sanitizer</li>
+                <li>4-Tab Mobile Dashboard</li>
               </ul>
             </div>
           </div>
@@ -103,7 +104,7 @@
           <div class="dossier-notes">
             <div class="spec-heading">SYSTEM ARCHITECTURE</div>
             <p>
-              <strong>STI Notifier</strong> runs purely on client-side web standards (HTML5, CSS3, and JavaScript) so students can open and use it immediately on desktop or mobile browsers without backend setup. <strong>script.js</strong> handles alert state, notification formatting, and user interactions, while <strong>style.css</strong> keeps the interface clean and readable across screen sizes.
+              <strong>STI eLMS Assignment Notifier</strong> pairs a single-file Progressive Web App frontend (<strong>index.html</strong>, <strong>manifest.json</strong>, and network-first <strong>sw.js v4</strong>) with a <strong>Supabase</strong> backend and TypeScript Edge Function (<strong>calendar-sync/index.ts</strong>). Private STI eLMS <code>.ics</code> links are encrypted at rest with <strong>AES-GCM</strong> and indexed via SHA-256 fingerprints, while background <code>pg_cron</code> jobs and 2-hour app-open checks keep assignments, countdowns, and browser push alerts synchronized in <strong>Asia/Manila</strong> time.
             </p>
           </div>
 
@@ -120,24 +121,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Notification Engine</strong></td>
-                  <td><code>Web Alerts / DOM</code></td>
-                  <td>Formats and displays timely STI notices and reminders</td>
+                  <td><strong>4-Tab Dashboard &amp; Themes</strong></td>
+                  <td><code>Home / Courses / Calendar / Settings</code></td>
+                  <td>Warm cream Light &amp; Dark modes, Manila greetings, interactive stat tiles, and status pills</td>
                 </tr>
                 <tr>
-                  <td><strong>Live Web Hosting</strong></td>
-                  <td><code>github.io/sti-notifier</code></td>
-                  <td>Instant browser access with automatic GitHub Pages builds</td>
+                  <td><strong>iCal &amp; Moodle Sanitizer</strong></td>
+                  <td><code>DOM + Regex Parser</code></td>
+                  <td>Strips raw HTML tags, unescapes iCal punctuation, and renders 2-line previews plus full detail modals</td>
                 </tr>
                 <tr>
-                  <td><strong>Source Control</strong></td>
-                  <td><code>edeocampo9825/sti-notifier</code></td>
-                  <td>Version-controlled public repository on GitHub</td>
+                  <td><strong>Encrypted Feed Sync</strong></td>
+                  <td><code>calendar-sync/index.ts</code></td>
+                  <td>Encrypts private <code>.ics</code> URLs with AES-GCM, maps schema columns, and supports cron/manual sync</td>
                 </tr>
                 <tr>
-                  <td><strong>Cross-Device UI</strong></td>
-                  <td><code>Responsive CSS</code></td>
-                  <td>Adapts cleanly to both mobile phones and desktop monitors</td>
+                  <td><strong>PWA &amp; Push Caching</strong></td>
+                  <td><code>sw.js (v4) + Web Push</code></td>
+                  <td>Network-first asset delivery to prevent stale screens alongside deadline push notifications</td>
                 </tr>
               </tbody>
             </table>
@@ -148,9 +149,9 @@
         <aside class="dossier-right">
           <figure class="dossier-figure">
             <div class="dossier-img-frame">
-              <img src="assets/sti-notifier-preview-clean.webp" alt="STI Notifier web application preview" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.style.color='#9c9e96'; this.parentElement.textContent='Save screenshot as assets/sti-notifier-preview-clean.webp';" />
+              <img src="assets/sti-notifier-preview-clean.webp" alt="STI eLMS Assignment Notifier web application preview" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.style.color='#9c9e96'; this.parentElement.textContent='Save screenshot as assets/sti-notifier-preview-clean.webp';" />
             </div>
-            <figcaption>FIG. 02 — STI NOTIFIER WEB APPLICATION INTERFACE</figcaption>
+            <figcaption>FIG. 02 — STI eLMS ASSIGNMENT NOTIFIER DASHBOARD</figcaption>
           </figure>
 
           <a href="https://edeocampo9825.github.io/sti-notifier/" target="_blank" rel="noopener noreferrer" class="btn-solid dossier-download-btn">
@@ -162,37 +163,84 @@
           </a>
 
           <p class="dossier-run-note">
-            Run locally by cloning <code>git clone https://github.com/edeocampo9825/sti-notifier.git</code> and opening <code>index.html</code> in any browser.
+            Run locally by cloning <code>git clone https://github.com/edeocampo9825/sti-notifier.git</code> and serving <code>index.html</code> over localhost or GitHub Pages.
           </p>
         </aside>
       </div>
     </div>
-      <section class="content-section dossier-extra-section">
-        <div class="section-header">
-          <div>
-            <div class="section-label">Build Breakdown</div>
-            <h2>How the Web App Is Organized</h2>
-            <p class="section-description">The implementation overview based on the files and features listed above.</p>
-          </div>
+
+    <!-- Latest Update Changelog Section -->
+    <section class="content-section dossier-extra-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Latest Release Notes</div>
+          <h2>What’s New in STI eLMS Assignment Notifier</h2>
+          <p class="section-description">Recent upgrades across the mobile-first interface, iCalendar parser, service worker caching, and Supabase Edge Function backend.</p>
         </div>
-        <div class="info-grid">
-          <article class="info-card">
-            <span class="card-kicker">STRUCTURE</span>
-            <h3>HTML</h3>
-            <p>Defines the page structure and the interface elements users interact with.</p>
-          </article>
-          <article class="info-card">
-            <span class="card-kicker">PRESENTATION</span>
-            <h3>CSS</h3>
-            <p>Styles the interface and supports a layout that adapts to desktop and mobile screens.</p>
-          </article>
-          <article class="info-card">
-            <span class="card-kicker">INTERACTION</span>
-            <h3>JavaScript</h3>
-            <p>Handles the app's user interactions, alert formatting, and notification-related behavior.</p>
-          </article>
+      </div>
+
+      <div class="timeline-list">
+        <article class="timeline-item">
+          <span class="timeline-status active-status">01 · USER INTERFACE &amp; NAVIGATION (index.html)</span>
+          <h3>4-Tab Dashboard, Light/Dark Themes &amp; Color-Coded Task Cards</h3>
+          <p>
+            Added a warm cream Light Mode (<code>#F7F4EE</code>) and Dark Mode (<code>#161716</code>) with a header quick-toggle, Settings switch, system preference detection, and dynamic mobile browser theme-color updates. Organized navigation into <strong>Home</strong>, <strong>My Courses</strong> (with subject completion progress bars), <strong>Calendar</strong> (monthly grid with color-coded due dots), and <strong>Settings</strong>—paired with an STI gold emblem header, notification bell badge, Manila-timezone greeting, 4 interactive summary stat tiles (<strong>Due Soon</strong>, <strong>Upcoming</strong>, <strong>Overdue</strong>, <strong>Completed</strong>), live countdowns, and one-tap completion checkmarks.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-status active-status">02 · ACTIVITY DESCRIPTIONS &amp; CLEAN PARSING (index.html)</span>
+          <h3>2-Line Card Previews, Full Details Modal &amp; Moodle/iCal Sanitization</h3>
+          <p>
+            Added two-line activity instruction previews directly beneath task titles on the <strong>Home</strong> and <strong>Calendar</strong> views, plus a full Activity Details modal with complete instructions, exact due timestamps, completion toggles, and direct <strong>Open in STI eLMS</strong> links. Built a sanitizer that strips raw Moodle/STI eLMS HTML tags (<code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;li&gt;</code>, <code>&amp;nbsp;</code>), unescapes iCal punctuation (<code>\,</code>, <code>\;</code>, <code>\n</code>), removes redundant prefixes, and expands search across titles, course names, codes, and descriptions.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-status active-status">03 · AUTO-SYNC, PWA CACHE &amp; ERROR DIAGNOSTICS (index.html, sw.js, manifest.json)</span>
+          <h3>2-Hour Cloud Auto-Sync, Detailed Error Alerts &amp; Network-First SW v4</h3>
+          <p>
+            Implemented automatic 2-hour freshness checks against <code>last_synced_at</code> on app open, tab focus, and background intervals. Replaced generic <code>non-2xx</code> alerts with detailed Edge Function error parsing for immediate database or feed diagnostics, and upgraded the PWA Service Worker to <strong>sw.js v4</strong> using a network-first strategy alongside browser push notification support.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-status active-status">04 · BACKEND EDGE FUNCTION &amp; DATABASE SECURITY (calendar-sync/index.ts)</span>
+          <h3>AES-GCM Feed Encryption, Schema Mapping &amp; Scheduled Cron Sync</h3>
+          <p>
+            Added at-rest <strong>AES-GCM</strong> encryption and SHA-256 <code>url_fingerprint</code> generation for private STI eLMS <code>.ics</code> links in <code>calendar_connections</code>. Updated schema-aware column mapping to bind iCalendar UIDs to <code>external_event_uid</code>, default missing links to <code>https://elms.sti.edu</code>, filter out <code>ClassStartEvent-</code> and <code>ClassFinishEvent-</code> noise, and support <code>connect</code>, <code>sync</code>, <code>disconnect</code>, and scheduled <code>pg_cron</code> background runs.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Build Breakdown Section -->
+    <section class="content-section dossier-extra-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Build Breakdown</div>
+          <h2>How the Web App Is Organized</h2>
+          <p class="section-description">End-to-end architecture connecting the installable frontend PWA to Supabase.</p>
         </div>
-      </section>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="card-kicker">FRONTEND PWA</span>
+          <h3>index.html &amp; manifest.json</h3>
+          <p>Delivers the 4-tab mobile dashboard, adaptive Light/Dark themes, Manila-timezone countdowns, and Moodle/iCalendar text sanitizer.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">OFFLINE &amp; ALERTS</span>
+          <h3>Service Worker (sw.js v4)</h3>
+          <p>Uses network-first caching so GitHub Pages updates appear immediately while handling background Web Push deadline alerts.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">CLOUD BACKEND</span>
+          <h3>Supabase &amp; Edge Functions</h3>
+          <p>Encrypts private .ics calendar links with AES-GCM, deduplicates events, and runs scheduled 2-hour background syncs via pg_cron.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
