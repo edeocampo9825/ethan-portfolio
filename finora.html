@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" id="colorSchemeMeta" />
+  <title>03 / Finora Details — Ethan Harvey De Ocampo</title>
+  <script>
+    if ((localStorage.getItem("portfolio-theme") || "light") === "dark") {
+      document.getElementById("colorSchemeMeta").content = "dark";
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.style.backgroundColor = "#121411";
+    }
+  </script>
+  <style>
+    html[data-theme="dark"], html[data-theme="dark"] body {
+      background-color: #121411 !important;
+      color: #ece9e2;
+    }
+
+    .patch-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(184, 80, 50, 0.14);
+      color: #b85032;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .patch-tag {
+      background: rgba(217, 119, 87, 0.2);
+      color: #e28d70;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">EthanDev.</a>
+
+      <div class="header-right">
+        <nav id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="projects.html" class="nav-link active-page">Projects</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="highlights.html" class="nav-link">Highlights</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-top">
+    <div class="dossier-shell">
+      <!-- Top Breadcrumb Bar -->
+      <div class="dossier-topbar">
+        <span class="dossier-crumb">PROJECTS / 03_FINORA · OFFLINE PWA &amp; CAPACITOR v1.1.0</span>
+        <a href="projects.html" class="dossier-back">← Back to Projects</a>
+      </div>
+
+      <!-- Oversized Index & Title Row -->
+      <div class="dossier-hero">
+        <div class="dossier-index">03</div>
+        <div class="dossier-title-block">
+          <div class="dossier-title-row">
+            <h1>Finora</h1>
+            <span class="dossier-stamp">OFFLINE<br />PWA + APK<br />v1.1.0</span>
+          </div>
+          <p class="dossier-subtitle">
+            An offline-first personal finance and virtual wallet tracker packaged as both a full-screen iOS/Web PWA and a native Android app via Capacitor—designed with Liquid Glass UI to track balances, Philippine digital bank interest, expenses, and internal transfers with zero internet connection.
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Details Body: Left Specs + Right Preview Figure -->
+      <div class="dossier-body">
+        <div class="dossier-left">
+          <!-- 3-Column Hairline Spec Grid -->
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-col">
+              <div class="spec-heading">STACK &amp; RUNTIME</div>
+              <p class="spec-mono">HTML · CSS · JS + Capacitor 9</p>
+              <p class="spec-sub">100% Offline LocalStorage<br />Android (com.finora.tracker)</p>
+            </div>
+
+            <div class="dossier-spec-col">
+              <div class="spec-heading">PROJECT FILES</div>
+              <ul class="spec-file-list">
+                <li>www/index.html</li>
+                <li>www/sw.js (Cache v3)</li>
+                <li>capacitor.config.json</li>
+                <li>package.json</li>
+              </ul>
+            </div>
+
+            <div class="dossier-spec-col">
+              <div class="spec-heading">CORE FEATURES</div>
+              <ul class="spec-file-list">
+                <li>8 PH Bank &amp; Wallet Presets</li>
+                <li>Net Daily/Yearly Interest</li>
+                <li>JSON Backup &amp; Restore</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Architecture Notes -->
+          <div class="dossier-notes">
+            <div class="spec-heading">OFFLINE-FIRST &amp; HYBRID ARCHITECTURE</div>
+            <p>
+              <strong>Finora</strong> operates completely offline without cloud servers or account logins. All wallet balances, transactions, and user preferences persist directly on-device via <strong>localStorage</strong> (<code>finora_wallets_v1</code>, <code>finora_transactions_v1</code>), while a cache-first Service Worker (<strong>sw.js v3</strong>) pre-caches core assets for instant startup. Wrapped with <strong>Capacitor 9.2.0</strong> (<code>@capacitor/core</code> and <code>@capacitor/android</code>), the single-file Liquid Glass interface runs smoothly both as an installable iOS/Web PWA and a native Android package.
+            </p>
+          </div>
+
+          <!-- Detailed Features & Workflow Table -->
+          <div class="dossier-table-wrap">
+            <div class="spec-heading">MODULES &amp; TECHNICAL BREAKDOWN</div>
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Module / Feature</th>
+                  <th>Implementation</th>
+                  <th>Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Virtual Wallets &amp; Interest Engine</strong></td>
+                  <td><code>PRESETS + calculateNetInterest()</code></td>
+                  <td>Supports MariBank, Maya, GoTyme, CIMB, Pag-IBIG MP2, GCash, Cash, and Traditional Banks with tax &amp; cap rules</td>
+                </tr>
+                <tr>
+                  <td><strong>Expense, Income &amp; Transfers</strong></td>
+                  <td><code>localStorage Ledger</code></td>
+                  <td>Logs categorized transactions across 8 categories, executes wallet-to-wallet transfers, and filters activity history</td>
+                </tr>
+                <tr>
+                  <td><strong>Liquid Glass Mobile UI</strong></td>
+                  <td><code>Backdrop Blur + Spring CSS</code></td>
+                  <td>Features a floating pill navigation dock, expandable wallet drawers, anchored glass dropdowns, and balance hide toggle</td>
+                </tr>
+                <tr>
+                  <td><strong>Offline Cache &amp; JSON Portability</strong></td>
+                  <td><code>sw.js (v3) + Capacitor 9</code></td>
+                  <td>Caches app assets offline and exports, shares, copies, or restores full JSON snapshots of local records</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Screenshot + Direct Release & GitHub Links -->
+        <aside class="dossier-right">
+          <figure class="dossier-figure">
+            <div class="dossier-img-frame">
+              <img src="assets/finora-preview-clean.webp" alt="Finora offline personal finance and wallet tracker preview" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.style.color='#9c9e96'; this.parentElement.textContent='Save screenshot as assets/finora-preview-clean.webp';" />
+            </div>
+            <figcaption>FIG. 03 — FINORA OFFLINE WALLET TRACKER (v1.1.0)</figcaption>
+          </figure>
+
+          <a href="https://github.com/edeocampo9825/finora-app/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="btn-solid dossier-download-btn">
+            ⬇ Install Finora (v1.1.0) ↗
+          </a>
+
+          <a href="https://github.com/edeocampo9825/finora-app" target="_blank" rel="noopener noreferrer" class="btn-outline dossier-download-btn">
+            View Source on GitHub
+          </a>
+
+          <p class="dossier-run-note">
+            Package ID: <code>com.finora.tracker</code>. Download the release installer above or clone <code>https://github.com/edeocampo9825/finora-app.git</code>.
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Compact Single-Table Release Notes Section -->
+    <section class="content-section dossier-extra-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Release Notes &amp; Changelog</div>
+          <h2>Finora Version History</h2>
+          <p class="section-description">Summary of features, offline storage architecture, and UI refinements built into Finora.</p>
+        </div>
+      </div>
+
+      <div class="dossier-table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Category</th>
+              <th>What Was Built</th>
+              <th>Scope / Files</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="patch-tag">v1.1.0</span></td>
+              <td><strong>Release &amp; Android Packaging</strong></td>
+              <td>Published v1.1.0 release build with Capacitor 9.2.0 Android packaging (<code>com.finora.tracker</code>), offline Service Worker caching (<code>finora-v3</code>), and full JSON backup export/share/import.</td>
+              <td><code>sw.js, capacitor.config.json</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1.0.0</span></td>
+              <td><strong>Multi-Wallet &amp; Interest Math</strong></td>
+              <td>Implemented virtual wallets with presets for MariBank (3.75%), Maya (3.50%), GoTyme, CIMB, Pag-IBIG MP2 (7.00% tax-free), GCash, and Cash—computing net daily and yearly interest after withholding tax and balance caps.</td>
+              <td><code>www/index.html</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1.0.0</span></td>
+              <td><strong>Liquid Glass Mobile UI</strong></td>
+              <td>Designed warm cream &amp; forest green glassmorphism cards, spring-animated bottom sheets, anchored pill dropdown selectors, a detached floating navigation dock, and a privacy eye toggle.</td>
+              <td><code>www/index.html, icon.png</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1.0.0</span></td>
+              <td><strong>Transactions &amp; Wallet Transfers</strong></td>
+              <td>Added Expense and Income logging across 8 categories, internal wallet-to-wallet balance transfers, and filterable activity history chips.</td>
+              <td><code>www/index.html</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Build Breakdown Section -->
+    <section class="content-section dossier-extra-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Build Breakdown</div>
+          <h2>How Finora Is Organized</h2>
+          <p class="section-description">Zero-backend architecture combining offline browser storage with Capacitor native packaging.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="card-kicker">FRONTEND &amp; LOGIC</span>
+          <h3>www/index.html</h3>
+          <p>Self-contained Liquid Glass interface managing wallet presets, compound interest projections, transaction ledgers, and JSON backups.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">OFFLINE SERVICE WORKER</span>
+          <h3>www/sw.js (Cache v3)</h3>
+          <p>Serves cached HTML and app icon assets immediately on launch so Finora functions reliably in airplane mode or offline environments.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">NATIVE ANDROID WRAPPER</span>
+          <h3>Capacitor 9.2.0</h3>
+          <p>Bundles the www/ web application into the native Android package com.finora.tracker alongside iOS full-screen home screen support.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Ethan Harvey De Ocampo</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="highlights.html">Highlights</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

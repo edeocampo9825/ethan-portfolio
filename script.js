@@ -69,13 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
     navList.classList.add("has-indicator");
 
     moveNavIndicator = (target) => {
-      if (!target || window.innerWidth <= 860) {
+      if (!target) {
         navIndicator.style.opacity = "0";
         return;
       }
       const listRect = navList.getBoundingClientRect();
       const targetRect = target.getBoundingClientRect();
-      const leftOffset = targetRect.left - listRect.left;
+      const leftOffset = targetRect.left - listRect.left + navList.scrollLeft;
       navIndicator.style.width = `${targetRect.width}px`;
       navIndicator.style.transform = `translateX(${leftOffset}px)`;
       navIndicator.style.opacity = "1";
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function syncActiveNav(pathname) {
     const file = pathname.split("/").pop() || "index.html";
-    const projectsGroup = ["projects.html", "mygame.html", "sti-notifier.html", "changelog.html"];
+    const projectsGroup = ["projects.html", "mygame.html", "sti-notifier.html", "finora.html", "changelog.html"];
 
     navLinks.forEach((link) => {
       const linkHref = link.getAttribute("href");
@@ -313,85 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
           githubSyncText.textContent = "GITHUB SYNC: @edeocampo9825";
         });
     }
-
-    // G. Changelog Interactive Diff Cards & Search (changelog.html)
-    const changelogCards = document.querySelectorAll(".changelog-card");
-    if (changelogCards.length > 0) {
-      const diffData = {
-        "v1.2.0": {
-          title: "v1.2.0 Input Buffer Refactor Diff",
-          file: "InputManager.cs",
-          code: `{\n  ...\n<span style="display: block; background: rgba(224, 49, 49, 0.18); color: #ffa8a8; padding: 2px 6px;">- if (Console.KeyAvailable) { HandleKey(Console.ReadKey(true)); }</span><span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ _inputBuffer.Enqueue(GetNextInputFrame());\n+ ProcessBufferedInputs();</span>\n  ...\n}`,
-          metrics: `<div>• <strong>Input Latency:</strong> Reduced from 16ms to 4ms</div><div>• <strong>Frame Buffer:</strong> 3-frame queue preventing dropped key events</div><div>• <strong>Impact:</strong> Precise 1v1 action execution under high CPU load</div>`
-        },
-        "v1.1.0": {
-          title: "v1.1.0 Hitbox Resolution Diff",
-          file: "CombatEngine.cs",
-          code: `{\n  ...\n<span style="display: block; background: rgba(224, 49, 49, 0.18); color: #ffa8a8; padding: 2px 6px;">- if (p1.X == p2.X) // Failed on fast movement</span><span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ if (Math.Abs(p1.X - p2.X) &lt;= (p1.Width / 2 + p2.Width / 2))</span>\n  ...\n}`,
-          metrics: `<div>• <strong>Memory leak resolution:</strong> -12%</div><div>• <strong>Execution time:</strong> &lt;0.2ms per frame</div><div>• <strong>Impact:</strong> Consistent hit registration on high-refresh inputs</div>`
-        },
-        "v1.0.0": {
-          title: "v1.0.0 Core Game Engine Assembly",
-          file: "GameLoop.cs",
-          code: `{\n  ...\n<span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ public void StartMatch(Fighter p1, Fighter p2) {\n+   _currentState = MatchState.TurnP1;\n+   RunMainRenderLoop();\n+ }</span>\n  ...\n}`,
-          metrics: `<div>• <strong>Assembly:</strong> Initial stable .NET 8.0 WinForms release</div><div>• <strong>Performance:</strong> Solid 60 FPS update cycle</div><div>• <strong>Components:</strong> Character classes, base damage formula</div>`
-        },
-        "v0.8.0": {
-          title: "v0.8.0 Early Logic Prototype",
-          file: "Program.cs",
-          code: `{\n  ...\n<span style="display: block; background: rgba(47, 158, 68, 0.18); color: #8ce99a; padding: 2px 6px;">+ Console.WriteLine("Turn-Based Fighter Prototype Loaded");\n+ int p1_hp = 100, p2_hp = 100;</span>\n  ...\n}`,
-          metrics: `<div>• <strong>Scope:</strong> Sandbox console execution testing turn rules</div><div>• <strong>Baseline:</strong> Basic subtraction logic for HP tracking</div>`
-        }
-      };
-
-      changelogCards.forEach((card) => {
-        card.addEventListener("click", () => {
-          changelogCards.forEach((c) => {
-            c.classList.remove("active");
-            c.querySelector(".card-inner").style.borderColor = "var(--border-subtle)";
-            c.querySelector(".card-inner").style.boxShadow = "none";
-            c.querySelector(".timeline-node").style.background = "var(--border-subtle)";
-            c.querySelector(".timeline-node").style.transform = "scale(1)";
-          });
-
-          card.classList.add("active");
-          card.querySelector(".card-inner").style.borderColor = "var(--accent)";
-          card.querySelector(".card-inner").style.boxShadow = "var(--card-shadow)";
-          card.querySelector(".timeline-node").style.background = "var(--accent)";
-          card.querySelector(".timeline-node").style.transform = "scale(1.3)";
-
-          const ver = card.dataset.version;
-          if (diffData[ver]) {
-            document.getElementById("diffTitle").textContent = diffData[ver].title;
-            document.getElementById("diffFilename").textContent = diffData[ver].file;
-            document.getElementById("diffCodeBlock").innerHTML = diffData[ver].code;
-            document.getElementById("diffMetrics").innerHTML = diffData[ver].metrics;
-          }
-        });
-      });
-
-      const clFilterBtns = document.querySelectorAll("#changelogFilterGroup .filter-btn");
-      clFilterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const category = btn.dataset.filter;
-          changelogCards.forEach((card) => {
-            const match = category === "all" || card.dataset.category === category;
-            card.style.display = match ? "block" : "none";
-          });
-        });
-      });
-
-      const searchInput = document.getElementById("changelogSearch");
-      if (searchInput) {
-        searchInput.addEventListener("input", (e) => {
-          const q = e.target.value.toLowerCase();
-          changelogCards.forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(q) ? "block" : "none";
-          });
-        });
-      }
-    }
   }
 
   // Run page-specific initializers on initial load
@@ -437,17 +358,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Swap <main> content
       currentMain.replaceWith(nextMain);
 
-      // Swap <footer> if present
       const nextFooter = nextDoc.querySelector("footer.site-footer");
       const currentFooter = document.querySelector("footer.site-footer");
       if (nextFooter && currentFooter) {
         currentFooter.replaceWith(nextFooter);
       }
 
-      // Swap #projectModal if present on target page (e.g., projects.html)
       const existingModal = document.getElementById("projectModal");
       if (existingModal) existingModal.remove();
       const nextModal = nextDoc.getElementById("projectModal");
@@ -455,26 +373,22 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.appendChild(nextModal);
       }
 
-      // Update document title & browser history
       document.title = nextDoc.title || document.title;
       if (pushHistory) {
         history.pushState({ url: targetUrl.href }, "", targetUrl.href);
       }
 
-      // Close mobile nav, reset scroll, update active nav pill & re-bind page scripts
       if (navMenu) navMenu.classList.remove("open");
       window.scrollTo({ top: 0, behavior: "instant" });
       syncActiveNav(targetUrl.pathname);
       initPageContent();
     } catch {
-      // Fallback to normal browser navigation (e.g., if running via local file://)
       window.location.href = targetUrl.href;
     } finally {
       isNavigating = false;
     }
   }
 
-  // Prefetch internal pages on hover for instant zero-latency clicks
   document.addEventListener("mouseover", (e) => {
     const link = e.target.closest("a[href]");
     if (!link) return;
@@ -496,7 +410,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Intercept internal link clicks for zero-reload transitions
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
       return;
@@ -518,7 +431,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Support browser Back & Forward buttons
   window.addEventListener("popstate", () => {
     navigateTo(window.location.href, false);
   });
@@ -545,9 +457,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const commands = [
     { label: "Home — Overview", hint: "Page", action: () => navigateTo("index.html") },
-    { label: "Projects — All Builds", hint: "Page", action: () => navigateTo("projects.html") },
+    { label: "Projects — All 8 Builds", hint: "Page", action: () => navigateTo("projects.html") },
     { label: "MyGame — 1v1 C# Fighter Dossier", hint: "Project 01", action: () => navigateTo("mygame.html") },
-    { label: "STI Notifier — Web Utility Dossier", hint: "Project 02", action: () => navigateTo("sti-notifier.html") },
+    { label: "STI Notifier — Multi-User PWA Dossier", hint: "Project 02", action: () => navigateTo("sti-notifier.html") },
+    { label: "Finora — Offline Wallet Tracker (v1.1.0)", hint: "Project 03", action: () => navigateTo("finora.html") },
     { label: "About Me — UMak BSCS & Skills", hint: "Page", action: () => navigateTo("about.html") },
     { label: "Highlights — Leadership & Recognition", hint: "Page", action: () => navigateTo("highlights.html") },
     { label: "Contact — Send a Message", hint: "Page", action: () => navigateTo("contact.html") },
