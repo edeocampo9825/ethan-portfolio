@@ -1,6 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   const EMAIL_ADDRESS = "ethanharveydeocampo.1@gmail.com";
   const rootEl = document.documentElement;
+  // Ensure responsive.css is loaded on all pages (including About, Highlights, Contact, MyGame)
+  if (!document.querySelector('link[href*="responsive.css"]')) {
+    const respLink = document.createElement("link");
+    respLink.rel = "stylesheet";
+    respLink.href = "responsive.css";
+    document.head.appendChild(respLink);
+  }
+
 
   // =========================================================
   // 1. LIGHT & DARK THEME TOGGLE (Default: Light)
@@ -79,6 +87,11 @@ document.addEventListener("DOMContentLoaded", () => {
       navIndicator.style.width = `${targetRect.width}px`;
       navIndicator.style.transform = `translateX(${leftOffset}px)`;
       navIndicator.style.opacity = "1";
+
+      if (navList.scrollWidth > navList.clientWidth) {
+        const idealScroll = leftOffset - (navList.clientWidth - targetRect.width) / 2;
+        navList.scrollTo({ left: Math.max(0, idealScroll), behavior: "smooth" });
+      }
     };
 
     const activeNav = document.querySelector(".nav-link.active-page") || navLinks[0];

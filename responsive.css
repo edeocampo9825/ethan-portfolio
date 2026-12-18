@@ -1,0 +1,327 @@
+/* =========================================================
+   2 COLUMNS x 4 ROWS PROJECT GRID (2 Cards Per Row, 4 Rows Down)
+   ========================================================= */
+main .projects-section .projects-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+}
+
+main .projects-section .projects-grid .project-card {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+main .projects-section .projects-grid .project-card p {
+  flex: 1 !important;
+}
+
+main .projects-section .projects-grid .card-actions {
+  margin-top: auto !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+
+main .projects-section .projects-grid .card-actions .play-btn,
+main .projects-section .projects-grid .card-actions .details-btn,
+main .projects-section .projects-grid .card-actions .status-text {
+  white-space: nowrap !important;
+}
+
+@media (max-width: 680px) {
+  main .projects-section .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+/* =========================================================
+   MOBILE & TABLET RESPONSIVENESS (Includes Always-Visible Pill Nav)
+   ========================================================= */
+
+@media (max-width: 860px) {
+  /* Hide hamburger toggle so Home / Projects / About / Highlights / Contact stay visible */
+  .menu-toggle {
+    display: none !important;
+  }
+
+  header {
+    padding: 12px 0;
+  }
+
+  .nav-wrap {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .logo {
+    order: 1;
+    font-size: 1.25rem;
+  }
+
+  /* Keep header-right transparent to flex layout so nav can drop to full-width row 2
+     while Search + Theme Toggle stay aligned on row 1 right next to EthanDev. */
+  .header-right {
+    display: contents !important;
+  }
+
+  .cmd-icon-btn {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    order: 3;
+  }
+
+  nav#navMenu {
+    order: 4;
+    display: block !important;
+    position: static !important;
+    width: 100%;
+    max-width: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  nav#navMenu ul {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px !important;
+    border-radius: 999px;
+  }
+
+  nav#navMenu ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav#navMenu ul li {
+    flex: 1 0 auto;
+    text-align: center;
+  }
+
+  nav#navMenu .nav-link {
+    display: block;
+    padding: 7px 12px !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 28px, 1140px) !important;
+  }
+
+  .page-top {
+    padding-top: 22px !important;
+  }
+
+  /* Hero Section */
+  .hero {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+    padding: 24px 0 18px !important;
+    text-align: left;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 7.5vw, 2.4rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .tagline {
+    font-size: 0.96rem !important;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-buttons a {
+    flex: 1 1 auto;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .avatar-box {
+    width: 100% !important;
+    max-width: 280px !important;
+    height: 280px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Section Headers & Filter Pills */
+  .section-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-buttons::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  /* Single-Column Card Grids (Home, Projects, About, Highlights, Contact) */
+  .info-grid,
+  .featured-project-grid,
+  .projects-grid,
+  .approach-grid,
+  .about-grid,
+  .contact-grid,
+  .highlights-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .info-card,
+  .featured-project-card,
+  .project-card,
+  .approach-card,
+  .about-card,
+  .snapshot-card,
+  .contact-card,
+  .highlight-card {
+    border-radius: 22px !important;
+  }
+
+  .home-cta-panel {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding: 22px !important;
+    border-radius: 22px !important;
+  }
+
+  .home-cta-panel .btn-solid {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Project Dossier Pages (mygame.html, sti-notifier.html, finora.html) */
+  .dossier-shell {
+    padding: 18px !important;
+    border-radius: 22px !important;
+  }
+
+  .dossier-topbar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .dossier-hero {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .dossier-index {
+    font-size: 2.6rem !important;
+    line-height: 1 !important;
+  }
+
+  .dossier-title-row {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .dossier-title-row h1 {
+    font-size: 1.65rem !important;
+  }
+
+  .dossier-body {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+  }
+
+  .dossier-spec-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .dossier-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dossier-table {
+    min-width: 540px;
+  }
+
+  /* Footer & Back-to-Top */
+  .footer-wrap {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    gap: 12px !important;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .back-to-top {
+    left: 14px !important;
+    bottom: 14px !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  nav#navMenu .nav-link {
+    padding: 6px 9px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .card-actions {
+    gap: 8px !important;
+  }
+
+  .card-actions .play-btn,
+  .card-actions .details-btn {
+    padding: 9px 12px !important;
+    font-size: 0.82rem !important;
+  }
+}

@@ -17,12 +17,45 @@
       background-color: #121411 !important;
       color: #ece9e2;
     }
-    .projects-grid .card-actions .play-btn,
-    .projects-grid .card-actions .details-btn {
-      white-space: nowrap;
-    }
   </style>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <style>
+    /* 2 columns per row x 4 rows down */
+    main .projects-section .projects-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 24px !important;
+    }
+
+    main .projects-section .projects-grid .project-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main .projects-section .projects-grid .project-card p {
+      flex: 1;
+    }
+
+    main .projects-section .projects-grid .card-actions {
+      margin-top: auto;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    main .projects-section .projects-grid .card-actions .play-btn,
+    main .projects-section .projects-grid .card-actions .details-btn {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 680px) {
+      main .projects-section .projects-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -221,66 +254,6 @@
             <button type="button" class="details-btn" data-title="Upcoming Project — Research Phase" data-desc="This slot is reserved for an unannounced project currently in the research and exploration phase. Tech stack and features will be revealed soon.">Details</button>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- Scrollable Development Roadmap / Build Log -->
-    <section class="content-section">
-      <div class="section-header">
-        <div>
-          <div class="section-label">Build Log</div>
-          <h2>Project Status &amp; Development Roadmap (8 Slots)</h2>
-        </div>
-      </div>
-
-      <div class="timeline-list">
-        <div class="timeline-item">
-          <span class="timeline-status active-status">Completed / Available</span>
-          <h3>01 • MyGame — C# .NET 8.0 Fighting Game</h3>
-          <p>A Windows Forms 1v1 fighting game with turn-based combat, three-round scoring, Basic/Special/Defend actions, and a live combat log.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status active-status">Live · Patch v2.0 (Multi-User Full-Stack PWA)</span>
-          <h3>02 • STI eLMS Assignment Notifier — Multi-User Web App</h3>
-          <p>Upgraded to v2.0 with Supabase Auth, per-user PostgreSQL storage, AES-GCM encrypted .ics feed syncing, and a 4-tab Light/Dark dashboard at edeocampo9825.github.io/sti-notifier.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status active-status">Released · v1.1.0 (Offline PWA &amp; Capacitor Android)</span>
-          <h3>03 • Finora — Offline-First Personal Finance &amp; Yield Tracker</h3>
-          <p>Released v1.1.0 with an iOS 27 Liquid Glass UI overhaul, detached floating pill dock, anchored frosted dropdowns, expandable wallet drawers, sw.js (finora-v3) offline caching, JSON portability, and a 4.55 MB Capacitor Android APK.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status">Placeholder 01 · In Development</span>
-          <h3>04 • Java Inventory System</h3>
-          <p>Building an object-oriented inventory management system in Java for stock tracking and item records.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status">Placeholder 02 · In Planning</span>
-          <h3>05 • Upcoming Web Project</h3>
-          <p>Planning a responsive web application using HTML, CSS, and JavaScript. Details will be added when the project is ready to share.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status">Placeholder 03 · Upcoming</span>
-          <h3>06 • C# Desktop Utility</h3>
-          <p>Reserved for a future C#/.NET desktop tool focused on practical functionality and a clean Windows interface.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status">Placeholder 04 · In Planning</span>
-          <h3>07 • Java Campus Scheduler</h3>
-          <p>Designing a Java scheduling utility focused on timetable organization and conflict detection.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-status">Placeholder 05 · Researching</span>
-          <h3>08 • Upcoming Project (R&amp;D)</h3>
-          <p>Exploring a problem area, suitable technologies, and possible system architecture for a future software project.</p>
-        </div>
       </div>
     </section>
   </main>

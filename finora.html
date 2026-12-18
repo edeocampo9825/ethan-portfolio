@@ -6,7 +6,9 @@
   <meta name="color-scheme" content="light" id="colorSchemeMeta" />
   <title>03 / Finora Details — Ethan Harvey De Ocampo</title>
   <script>
-    if ((localStorage.getItem("portfolio-theme") || "light") === "dark") {
+    if ((localStorage.getItem("portfolio-theme") || "light") === "light") {
+      // light default
+    } else {
       document.getElementById("colorSchemeMeta").content = "dark";
       document.documentElement.setAttribute("data-theme", "dark");
       document.documentElement.style.backgroundColor = "#121411";
@@ -34,8 +36,22 @@
       background: rgba(217, 119, 87, 0.2);
       color: #e28d70;
     }
+
+    .patch-tag-muted {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(128, 128, 120, 0.16);
+      color: inherit;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
   </style>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
 </head>
 <body>
 
@@ -68,7 +84,7 @@
     <div class="dossier-shell">
       <!-- Top Breadcrumb Bar -->
       <div class="dossier-topbar">
-        <span class="dossier-crumb">PROJECTS / 03_FINORA · OFFLINE PWA &amp; CAPACITOR v1.1.0</span>
+        <span class="dossier-crumb">PROJECTS / 03_FINORA · PATCH v1.1.0</span>
         <a href="projects.html" class="dossier-back">← Back to Projects</a>
       </div>
 
@@ -81,7 +97,7 @@
             <span class="dossier-stamp">OFFLINE<br />PWA + APK<br />v1.1.0</span>
           </div>
           <p class="dossier-subtitle">
-            An offline-first personal finance and virtual wallet tracker packaged as both a full-screen iOS/Web PWA and a native Android app via Capacitor—designed with Liquid Glass UI to track balances, Philippine digital bank interest, expenses, and internal transfers with zero internet connection.
+            An offline-first personal finance and yield tracker (<code>com.finora.tracker</code>) built for tracking multi-wallet balances, daily/yearly net interest yields, and everyday cash flow without cloud servers or an internet connection.
           </p>
         </div>
       </div>
@@ -93,35 +109,35 @@
           <div class="dossier-spec-grid">
             <div class="dossier-spec-col">
               <div class="spec-heading">STACK &amp; RUNTIME</div>
-              <p class="spec-mono">HTML · CSS · JS + Capacitor 9</p>
-              <p class="spec-sub">100% Offline LocalStorage<br />Android (com.finora.tracker)</p>
+              <p class="spec-mono">Vanilla HTML5 · CSS3 · ES6+ JS</p>
+              <p class="spec-sub">Service Worker + localStorage<br />Capacitor (@capacitor/android)</p>
             </div>
 
             <div class="dossier-spec-col">
-              <div class="spec-heading">PROJECT FILES</div>
+              <div class="spec-heading">DUAL-CHANNEL DELIVERY</div>
               <ul class="spec-file-list">
-                <li>www/index.html</li>
-                <li>www/sw.js (Cache v3)</li>
-                <li>capacitor.config.json</li>
-                <li>package.json</li>
+                <li>GitHub Pages (iOS PWA)</li>
+                <li>Android APK (4.55 MB)</li>
+                <li>sw.js (finora-v3 cache)</li>
+                <li>512×512 icon.png</li>
               </ul>
             </div>
 
             <div class="dossier-spec-col">
-              <div class="spec-heading">CORE FEATURES</div>
+              <div class="spec-heading">CORE CAPABILITIES</div>
               <ul class="spec-file-list">
                 <li>8 PH Bank &amp; Wallet Presets</li>
-                <li>Net Daily/Yearly Interest</li>
-                <li>JSON Backup &amp; Restore</li>
+                <li>Net Daily/Yearly Yield Math</li>
+                <li>JSON Export, Share &amp; Restore</li>
               </ul>
             </div>
           </div>
 
           <!-- Architecture Notes -->
           <div class="dossier-notes">
-            <div class="spec-heading">OFFLINE-FIRST &amp; HYBRID ARCHITECTURE</div>
+            <div class="spec-heading">PRIVACY-FIRST &amp; DUAL-CHANNEL ARCHITECTURE</div>
             <p>
-              <strong>Finora</strong> operates completely offline without cloud servers or account logins. All wallet balances, transactions, and user preferences persist directly on-device via <strong>localStorage</strong> (<code>finora_wallets_v1</code>, <code>finora_transactions_v1</code>), while a cache-first Service Worker (<strong>sw.js v3</strong>) pre-caches core assets for instant startup. Wrapped with <strong>Capacitor 9.2.0</strong> (<code>@capacitor/core</code> and <code>@capacitor/android</code>), the single-file Liquid Glass interface runs smoothly both as an installable iOS/Web PWA and a native Android package.
+              <strong>Finora</strong> runs on a zero-backend architecture that stores all financial records locally on-device via <strong>localStorage</strong> with full Airplane Mode support. From a single web codebase, it ships through two channels: hosted via <strong>GitHub Pages</strong> as a full-screen <strong>iOS Progressive Web App (PWA)</strong> and compiled via <strong>Capacitor</strong> and Android Studio / Gradle into a standalone <strong>4.55 MB Android APK</strong>, backed by a cache-first Service Worker (<strong>finora-v3</strong>).
             </p>
           </div>
 
@@ -138,24 +154,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Virtual Wallets &amp; Interest Engine</strong></td>
-                  <td><code>PRESETS + calculateNetInterest()</code></td>
-                  <td>Supports MariBank, Maya, GoTyme, CIMB, Pag-IBIG MP2, GCash, Cash, and Traditional Banks with tax &amp; cap rules</td>
+                  <td><strong>Automated Net Interest Engine</strong></td>
+                  <td><code>PRESETS + Net Yield Math</code></td>
+                  <td>Computes daily &amp; yearly net yields for MariBank, Maya, GoTyme, CIMB, Pag-IBIG MP2, GCash, Cash, and Traditional Banks after tax &amp; caps</td>
                 </tr>
                 <tr>
-                  <td><strong>Expense, Income &amp; Transfers</strong></td>
-                  <td><code>localStorage Ledger</code></td>
-                  <td>Logs categorized transactions across 8 categories, executes wallet-to-wallet transfers, and filters activity history</td>
-                </tr>
-                <tr>
-                  <td><strong>Liquid Glass Mobile UI</strong></td>
+                  <td><strong>iOS 27 Liquid Glass UI</strong></td>
                   <td><code>Backdrop Blur + Spring CSS</code></td>
-                  <td>Features a floating pill navigation dock, expandable wallet drawers, anchored glass dropdowns, and balance hide toggle</td>
+                  <td>Frosted translucent surfaces, specular top-rim highlights, detached floating pill dock, anchored dropdowns, and expandable wallet drawers</td>
+                </tr>
+                <tr>
+                  <td><strong>Transactions, Transfers &amp; Privacy</strong></td>
+                  <td><code>localStorage + Privacy Mask</code></td>
+                  <td>Logs 8-category expenses/income, validates internal wallet-to-wallet transfers, filters activity chips, and toggles balance masking (<code>₱••••••</code>)</td>
                 </tr>
                 <tr>
                   <td><strong>Offline Cache &amp; JSON Portability</strong></td>
-                  <td><code>sw.js (v3) + Capacitor 9</code></td>
-                  <td>Caches app assets offline and exports, shares, copies, or restores full JSON snapshots of local records</td>
+                  <td><code>sw.js (finora-v3) + Web Share</code></td>
+                  <td>Caches assets for Airplane Mode startup and exports, shares, copies, or restores full JSON snapshots for lossless APK upgrades</td>
                 </tr>
               </tbody>
             </table>
@@ -166,9 +182,9 @@
         <aside class="dossier-right">
           <figure class="dossier-figure">
             <div class="dossier-img-frame">
-              <img src="assets/finora-preview-clean.webp" alt="Finora offline personal finance and wallet tracker preview" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.style.color='#9c9e96'; this.parentElement.textContent='Save screenshot as assets/finora-preview-clean.webp';" />
+              <img src="assets/finora-preview-clean.webp" alt="Finora offline personal finance and yield tracker preview" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.style.color='#9c9e96'; this.parentElement.textContent='Save screenshot as assets/finora-preview-clean.webp';" />
             </div>
-            <figcaption>FIG. 03 — FINORA OFFLINE WALLET TRACKER (v1.1.0)</figcaption>
+            <figcaption>FIG. 03 — FINORA iOS 27 LIQUID GLASS UI (v1.1.0)</figcaption>
           </figure>
 
           <a href="https://github.com/edeocampo9825/finora-app/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="btn-solid dossier-download-btn">
@@ -180,19 +196,19 @@
           </a>
 
           <p class="dossier-run-note">
-            Package ID: <code>com.finora.tracker</code>. Download the release installer above or clone <code>https://github.com/edeocampo9825/finora-app.git</code>.
+            Package ID: <code>com.finora.tracker</code> (4.55 MB Android APK). Download the release build above or clone <code>https://github.com/edeocampo9825/finora-app.git</code>.
           </p>
         </aside>
       </div>
     </div>
 
-    <!-- Compact Single-Table Release Notes Section -->
+    <!-- Compact Single-Table Patch Notes Section -->
     <section class="content-section dossier-extra-section">
       <div class="section-header">
         <div>
-          <div class="section-label">Release Notes &amp; Changelog</div>
+          <div class="section-label">Patch Notes &amp; Changelog</div>
           <h2>Finora Version History</h2>
-          <p class="section-description">Summary of features, offline storage architecture, and UI refinements built into Finora.</p>
+          <p class="section-description">Release history from the v1.0.0 foundation to the v1.1.0 iOS 27 Liquid Glass UI overhaul and data portability update.</p>
         </div>
       </div>
 
@@ -200,36 +216,42 @@
         <table class="dossier-table">
           <thead>
             <tr>
-              <th>Version</th>
+              <th>Patch</th>
               <th>Category</th>
-              <th>What Was Built</th>
+              <th>What Changed</th>
               <th>Scope / Files</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><span class="patch-tag">v1.1.0</span></td>
-              <td><strong>Release &amp; Android Packaging</strong></td>
-              <td>Published v1.1.0 release build with Capacitor 9.2.0 Android packaging (<code>com.finora.tracker</code>), offline Service Worker caching (<code>finora-v3</code>), and full JSON backup export/share/import.</td>
-              <td><code>sw.js, capacitor.config.json</code></td>
-            </tr>
-            <tr>
-              <td><span class="patch-tag">v1.0.0</span></td>
-              <td><strong>Multi-Wallet &amp; Interest Math</strong></td>
-              <td>Implemented virtual wallets with presets for MariBank (3.75%), Maya (3.50%), GoTyme, CIMB, Pag-IBIG MP2 (7.00% tax-free), GCash, and Cash—computing net daily and yearly interest after withholding tax and balance caps.</td>
+              <td><strong>iOS 27 Liquid Glass Design System</strong></td>
+              <td>Overhauled all surfaces with frosted translucent glassmorphism (<code>backdrop-filter: blur()</code> &amp; saturation boosting), specular top-rim highlights, warm cream (<code>#F5F2EB</code>) and forest green (<code>#2D4232</code>) palette, and spring-physics press animations.</td>
               <td><code>www/index.html</code></td>
             </tr>
             <tr>
-              <td><span class="patch-tag">v1.0.0</span></td>
-              <td><strong>Liquid Glass Mobile UI</strong></td>
-              <td>Designed warm cream &amp; forest green glassmorphism cards, spring-animated bottom sheets, anchored pill dropdown selectors, a detached floating navigation dock, and a privacy eye toggle.</td>
-              <td><code>www/index.html, icon.png</code></td>
+              <td><span class="patch-tag">v1.1.0</span></td>
+              <td><strong>Floating Pill Dock &amp; Anchored Menus</strong></td>
+              <td>Replaced static navigation with a detached floating capsule dock (Home, Transfer, central <code>+</code> quick-add, Activity, Settings) with safe-area insets, plus anchored frosted pill dropdowns with live balances and inline <code>+ Add Wallet</code> creation.</td>
+              <td><code>www/index.html</code></td>
             </tr>
             <tr>
-              <td><span class="patch-tag">v1.0.0</span></td>
-              <td><strong>Transactions &amp; Wallet Transfers</strong></td>
-              <td>Added Expense and Income logging across 8 categories, internal wallet-to-wallet balance transfers, and filterable activity history chips.</td>
+              <td><span class="patch-tag">v1.1.0</span></td>
+              <td><strong>Expandable Drawers &amp; Activity Filters</strong></td>
+              <td>Added smooth elastic accordion drawers inside each wallet card displaying withholding tax, crediting schedule, yearly yield, and Edit/Delete pills, paired with instant activity filter chips (All, Expenses, Income, Transfers).</td>
               <td><code>www/index.html</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1.1.0</span></td>
+              <td><strong>JSON Portability &amp; Cache v3</strong></td>
+              <td>Built full <code>localStorage</code> JSON backup export (Web Share API &amp; <code>.json</code> download), one-tap clipboard copy, and validated JSON restore in Settings, alongside upgrading Service Worker caching to <code>finora-v3</code> for the 4.55 MB APK.</td>
+              <td><code>sw.js, www/index.html</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag-muted">v1.0.0</span></td>
+              <td><strong>Core Engine &amp; Cross-Platform Base</strong></td>
+              <td>Launched multi-wallet support (MariBank, Maya, GoTyme, CIMB, Pag-IBIG MP2, GCash, Cash, Traditional Banks), automated net daily/yearly interest math with tax &amp; caps, privacy balance masking (<code>₱••••••</code>), 8-category transactions, transfers, and Capacitor Android packaging.</td>
+              <td><code>Initial Release</code></td>
             </tr>
           </tbody>
         </table>
@@ -242,24 +264,24 @@
         <div>
           <div class="section-label">Build Breakdown</div>
           <h2>How Finora Is Organized</h2>
-          <p class="section-description">Zero-backend architecture combining offline browser storage with Capacitor native packaging.</p>
+          <p class="section-description">Zero-backend architecture combining offline browser storage with dual-channel PWA and Capacitor packaging.</p>
         </div>
       </div>
       <div class="info-grid">
         <article class="info-card">
-          <span class="card-kicker">FRONTEND &amp; LOGIC</span>
-          <h3>www/index.html</h3>
-          <p>Self-contained Liquid Glass interface managing wallet presets, compound interest projections, transaction ledgers, and JSON backups.</p>
+          <span class="card-kicker">UI &amp; YIELD ENGINE</span>
+          <h3>Vanilla HTML5, CSS3 &amp; ES6+ JS</h3>
+          <p>Self-contained iOS 27 Liquid Glass interface managing PH bank presets, net daily/yearly yield projections, transactions, and JSON backups.</p>
         </article>
         <article class="info-card">
-          <span class="card-kicker">OFFLINE SERVICE WORKER</span>
-          <h3>www/sw.js (Cache v3)</h3>
-          <p>Serves cached HTML and app icon assets immediately on launch so Finora functions reliably in airplane mode or offline environments.</p>
+          <span class="card-kicker">OFFLINE PERSISTENCE</span>
+          <h3>sw.js (finora-v3) &amp; localStorage</h3>
+          <p>Pre-caches core assets for instant Airplane Mode startup while keeping all wallet balances and activity logs strictly on-device.</p>
         </article>
         <article class="info-card">
-          <span class="card-kicker">NATIVE ANDROID WRAPPER</span>
-          <h3>Capacitor 9.2.0</h3>
-          <p>Bundles the www/ web application into the native Android package com.finora.tracker alongside iOS full-screen home screen support.</p>
+          <span class="card-kicker">DUAL-CHANNEL DELIVERY</span>
+          <h3>iOS PWA &amp; Capacitor Android</h3>
+          <p>Deploys from one codebase to GitHub Pages as a full-screen iOS home-screen PWA and compiles via Gradle into a 4.55 MB Android APK.</p>
         </article>
       </div>
     </section>
