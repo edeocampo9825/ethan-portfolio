@@ -17,6 +17,10 @@
       background-color: #121411 !important;
       color: #ece9e2;
     }
+    .projects-grid .card-actions .play-btn,
+    .projects-grid .card-actions .details-btn {
+      white-space: nowrap;
+    }
   </style>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -81,7 +85,7 @@
           </div>
           <p>A 1v1 turn-based fighting game built in C# (.NET 8.0 WinForms) featuring Minjay vs. Ethan, 3-round scoring, Basic/Special/Defend moves, and a live combat log.</p>
           <div class="card-actions">
-            <a href="assets/MyGame.zip" download="MyGame.zip" class="play-btn">⬇ Download MyGame</a>
+            <a href="assets/MyGame.zip" download="MyGame.zip" class="play-btn">⬇ Download</a>
             <a href="mygame.html" class="details-btn">Details</a>
           </div>
         </article>
@@ -89,28 +93,28 @@
         <!-- 02: STI eLMS Assignment Notifier (Live Multi-User Full-Stack PWA) -->
         <article class="project-card" data-category="web">
           <div class="project-preview">
-            <img src="assets/sti-notifier-preview-clean.webp" alt="STI eLMS Assignment Notifier Web App Preview" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span class='pending-badge'>02 • STI Notifier v2.0</span>');" />
+            <img src="assets/sti-notifier-preview-clean.webp" alt="STI eLMS Assignment Notifier Web App Preview" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span class=\'pending-badge\'>02 • STI Notifier v2.0</span>');" />
             <span class="preview-overlay-badge">02 • Multi-User PWA (v2.0)</span>
           </div>
           <h3>STI eLMS Assignment Notifier</h3>
           <div class="tags">
-            <span class="tag">Multi-User Auth</span>
             <span class="tag">Supabase</span>
             <span class="tag">PostgreSQL</span>
+            <span class="tag">Multi-User</span>
             <span class="tag">PWA</span>
           </div>
-          <p>A multi-user Progressive Web App powered by Supabase Auth, PostgreSQL, and Edge Functions—letting STI students create accounts, sync encrypted .ics feeds, and track Manila-timezone deadlines.</p>
+          <p>A multi-user PWA powered by Supabase Auth and PostgreSQL—letting STI students create accounts, sync encrypted .ics feeds, and track Manila-timezone deadlines.</p>
           <div class="card-actions">
-            <a href="https://edeocampo9825.github.io/sti-notifier/" target="_blank" rel="noopener noreferrer" class="play-btn">↗ Open Live App</a>
-            <a href="sti-notifier.html" class="details-btn">Details &amp; Patch Notes</a>
+            <a href="https://edeocampo9825.github.io/sti-notifier/" target="_blank" rel="noopener noreferrer" class="play-btn">↗ Open App</a>
+            <a href="sti-notifier.html" class="details-btn">Details</a>
           </div>
         </article>
 
-        <!-- 03: Finora (Offline Personal Finance & Wallet Tracker v1.1.0) -->
+        <!-- 03: Finora (Offline Personal Finance & Yield Tracker v1.1.0) -->
         <article class="project-card" data-category="web">
           <div class="project-preview">
-            <img src="assets/finora-preview-clean.webp" alt="Finora Offline Personal Finance & Wallet Tracker Preview" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span class='pending-badge'>03 • Finora v1.1.0</span>');" />
-            <span class="preview-overlay-badge">03 • Offline PWA · Capacitor (v1.1.0)</span>
+            <img src="assets/finora-preview-clean.webp" alt="Finora Offline Personal Finance & Yield Tracker Preview" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span class=\'pending-badge\'>03 • Finora v1.1.0</span>');" />
+            <span class="preview-overlay-badge">03 • Offline PWA · APK (v1.1.0)</span>
           </div>
           <h3>Finora</h3>
           <div class="tags">
@@ -119,9 +123,9 @@
             <span class="tag">Capacitor</span>
             <span class="tag">LocalStorage</span>
           </div>
-          <p>An offline-first personal finance and virtual wallet tracker packaged with Capacitor for Android—featuring Liquid Glass UI, PH digital bank interest projections, transfers, and JSON backups.</p>
+          <p>An offline-first personal finance and yield tracker built with Liquid Glass UI, Service Worker caching, and Capacitor—projecting daily/yearly PH bank yields.</p>
           <div class="card-actions">
-            <a href="https://github.com/edeocampo9825/finora-app/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="play-btn">⬇ Install v1.1.0 ↗</a>
+            <a href="https://github.com/edeocampo9825/finora-app/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="play-btn">⬇ Install v1.1.0</a>
             <a href="finora.html" class="details-btn">Details</a>
           </div>
         </article>
@@ -244,8 +248,8 @@
 
         <div class="timeline-item">
           <span class="timeline-status active-status">Released · v1.1.0 (Offline PWA &amp; Capacitor Android)</span>
-          <h3>03 • Finora — Offline Personal Finance &amp; Virtual Wallet Tracker</h3>
-          <p>Released v1.1.0 featuring an offline-first multi-wallet tracker with Liquid Glass UI, Service Worker caching (sw.js v3), Capacitor 9 Android packaging, PH bank interest projections, and JSON backup/restore.</p>
+          <h3>03 • Finora — Offline-First Personal Finance &amp; Yield Tracker</h3>
+          <p>Released v1.1.0 with an iOS 27 Liquid Glass UI overhaul, detached floating pill dock, anchored frosted dropdowns, expandable wallet drawers, sw.js (finora-v3) offline caching, JSON portability, and a 4.55 MB Capacitor Android APK.</p>
         </div>
 
         <div class="timeline-item">
