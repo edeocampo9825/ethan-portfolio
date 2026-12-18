@@ -84,7 +84,7 @@
     <div class="dossier-shell">
       <!-- Top Breadcrumb Bar -->
       <div class="dossier-topbar">
-        <span class="dossier-crumb">PROJECTS / 03_FINORA · PATCH v1.1.1</span>
+        <span class="dossier-crumb">PROJECTS / 03_FINORA · PATCH v1.2.0</span>
         <a href="projects.html" class="dossier-back">← Back to Projects</a>
       </div>
 
@@ -94,7 +94,7 @@
         <div class="dossier-title-block">
           <div class="dossier-title-row">
             <h1>Finora</h1>
-            <span class="dossier-stamp">OFFLINE<br />PWA + APK<br />v1.1.1</span>
+            <span class="dossier-stamp">OFFLINE<br />PWA + APK<br />v1.2.0</span>
           </div>
           <p class="dossier-subtitle">
             An offline-first personal finance and yield tracker (<code>com.finora.tracker</code>) built for tracking multi-wallet balances, daily/yearly net interest yields, and everyday cash flow without cloud servers or an internet connection.
@@ -118,7 +118,7 @@
               <ul class="spec-file-list">
                 <li>GitHub Pages (iOS PWA)</li>
                 <li>Android APK (4.55 MB)</li>
-                <li>sw.js (finora-v4 cache)</li>
+                <li>sw.js (finora-v10 cache)</li>
                 <li>512×512 icon.png</li>
               </ul>
             </div>
@@ -128,6 +128,7 @@
               <ul class="spec-file-list">
                 <li>8 PH Bank &amp; Wallet Presets</li>
                 <li>Net Daily/Yearly Yield Math</li>
+                <li>Interactive Dual-Line Cashflow SVG</li>
                 <li>JSON Export, Share &amp; Restore</li>
               </ul>
             </div>
@@ -137,7 +138,7 @@
           <div class="dossier-notes">
             <div class="spec-heading">PRIVACY-FIRST &amp; DUAL-CHANNEL ARCHITECTURE</div>
             <p>
-              <strong>Finora</strong> runs on a zero-backend architecture that stores all financial records locally on-device via <strong>localStorage</strong> with full Airplane Mode support. From a single web codebase, it ships through two channels: hosted via <strong>GitHub Pages</strong> as a full-screen <strong>iOS Progressive Web App (PWA)</strong> and compiled via <strong>Capacitor</strong> and Android Studio / Gradle into a standalone <strong>4.55 MB Android APK</strong>, backed by a cache-first Service Worker (<strong>finora-v4</strong>).
+              <strong>Finora</strong> runs on a zero-backend architecture that stores all financial records locally on-device via <strong>localStorage</strong> with full Airplane Mode support. From a single web codebase, it ships through two channels: hosted via <strong>GitHub Pages</strong> as a full-screen <strong>iOS Progressive Web App (PWA)</strong> and compiled via <strong>Capacitor</strong> and Android Studio / Gradle into a standalone <strong>4.55 MB Android APK</strong>, backed by a cache-first Service Worker (<strong>finora-v10</strong>).
             </p>
           </div>
 
@@ -159,6 +160,11 @@
                   <td>Computes daily &amp; yearly net yields for MariBank, Maya, GoTyme, CIMB, Pag-IBIG MP2, GCash, Cash, and Traditional Banks after tax &amp; caps</td>
                 </tr>
                 <tr>
+                  <td><strong>Interactive Dual-Line Cashflow Graph</strong></td>
+                  <td><code>Live SVG + Touch Inspector</code></td>
+                  <td>Plots Income (green) and Expenses (red) across 7D/30D/6M timeframes with drag-to-snap crosshair inspection, collapsible Graph ▴/▾ hero toggle, and Privacy Mode masking</td>
+                </tr>
+                <tr>
                   <td><strong>iOS 27 Liquid Glass UI</strong></td>
                   <td><code>Backdrop Blur + Spring CSS</code></td>
                   <td>Frosted translucent surfaces, specular top-rim highlights, detached floating pill dock, anchored dropdowns, and expandable wallet drawers</td>
@@ -170,7 +176,7 @@
                 </tr>
                 <tr>
                   <td><strong>Offline Cache &amp; JSON Portability</strong></td>
-                  <td><code>sw.js (finora-v4) + Web Share</code></td>
+                  <td><code>sw.js (finora-v10) + Web Share</code></td>
                   <td>Caches assets for Airplane Mode startup and exports, shares, copies, or restores full JSON snapshots for lossless APK upgrades</td>
                 </tr>
               </tbody>
@@ -184,11 +190,11 @@
             <div class="dossier-img-frame">
               <img src="assets/finora-preview-clean.webp" alt="Finora offline personal finance and yield tracker preview" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.style.color='#9c9e96'; this.parentElement.textContent='Save screenshot as assets/finora-preview-clean.webp';" />
             </div>
-            <figcaption>FIG. 03 — FINORA iOS 27 LIQUID GLASS UI (v1.1.1)</figcaption>
+            <figcaption>FIG. 03 — FINORA iOS 27 LIQUID GLASS UI (v1.2.0)</figcaption>
           </figure>
 
-          <a href="https://github.com/edeocampo9825/finora-app/releases/tag/v1.1.1" target="_blank" rel="noopener noreferrer" class="btn-solid dossier-download-btn">
-            ⬇ Install Finora (v1.1.1) ↗
+          <a href="https://github.com/edeocampo9825/finora-app/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="btn-solid dossier-download-btn">
+            ⬇ Install Finora (v1.2.0) ↗
           </a>
 
           <a href="https://github.com/edeocampo9825/finora-app" target="_blank" rel="noopener noreferrer" class="btn-outline dossier-download-btn">
@@ -208,7 +214,7 @@
         <div>
           <div class="section-label">Patch Notes &amp; Changelog</div>
           <h2>Finora Version History</h2>
-          <p class="section-description">Release history from the v1.0.0 foundation through the v1.1.0 Liquid Glass overhaul and v1.1.1 120Hz display &amp; paste-restore update.</p>
+          <p class="section-description">Release history from the v1.0.0 foundation through the v1.1.0 Liquid Glass overhaul, v1.1.1 120Hz &amp; paste-restore update, and v1.2.0 interactive cashflow graph.</p>
         </div>
       </div>
 
@@ -224,13 +230,31 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="patch-tag">v1.1.1</span></td>
+              <td><span class="patch-tag">v1.2.0</span></td>
+              <td><strong>Dual-Line Cashflow Graph &amp; Timeframe Toggles</strong></td>
+              <td>Replaced the static Available Balance sparkline with a live SVG chart plotting Income (green) and Expenses (red) from logged transactions, paired with <code>7D</code>, <code>30D</code>, and <code>6M</code> switcher pills showing real-time Income, Expenses, and Net Cashflow totals.</td>
+              <td><code>www/index.html</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1.2.0</span></td>
+              <td><strong>Tap &amp; Drag Crosshair Inspector</strong></td>
+              <td>Added touch and drag gesture scrubbing across the SVG graph to snap a vertical crosshair onto any day or month and inspect exact income and expense figures.</td>
+              <td><code>www/index.html</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1.2.0</span></td>
+              <td><strong>Collapsible Hero Toggle, Privacy Sync &amp; Cache v10</strong></td>
+              <td>Converted the mini sparkline into a live 7-day preview toggle (<code>Graph ▴ / ▾</code>) synced with Privacy Mode (<code>₱••••</code>), and upgraded offline Service Worker caching to <code>finora-v10</code>.</td>
+              <td><code>sw.js, www/index.html</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag-muted">v1.1.1</span></td>
               <td><strong>120Hz Display Optimization</strong></td>
               <td>Added smooth 120fps Liquid Glass rendering and native high-refresh-rate display support on Android.</td>
               <td><code>www/index.html, Android</code></td>
             </tr>
             <tr>
-              <td><span class="patch-tag">v1.1.1</span></td>
+              <td><span class="patch-tag-muted">v1.1.1</span></td>
               <td><strong>Paste JSON Restore &amp; Cache v4</strong></td>
               <td>Added direct paste-to-restore JSON backup input in Settings to recover wallets and records, and upgraded offline Service Worker caching to <code>finora-v4</code>.</td>
               <td><code>sw.js, www/index.html</code></td>
@@ -287,7 +311,7 @@
         </article>
         <article class="info-card">
           <span class="card-kicker">OFFLINE PERSISTENCE</span>
-          <h3>sw.js (finora-v4) &amp; localStorage</h3>
+          <h3>sw.js (finora-v10) &amp; localStorage</h3>
           <p>Pre-caches core assets for instant Airplane Mode startup while keeping all wallet balances and activity logs strictly on-device.</p>
         </article>
         <article class="info-card">
