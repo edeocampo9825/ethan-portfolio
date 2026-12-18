@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" id="colorSchemeMeta" />
+  <title>04 / Breadcraft Details — Ethan Harvey De Ocampo</title>
+  <script>
+    if ((localStorage.getItem("portfolio-theme") || "light") === "dark") {
+      document.getElementById("colorSchemeMeta").content = "dark";
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.style.backgroundColor = "#121411";
+    }
+  </script>
+  <style>
+    html[data-theme="dark"], html[data-theme="dark"] body {
+      background-color: #121411 !important;
+      color: #ece9e2;
+    }
+
+    .patch-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(184, 80, 50, 0.14);
+      color: #b85032;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .patch-tag {
+      background: rgba(217, 119, 87, 0.2);
+      color: #e28d70;
+    }
+
+    .patch-tag-muted {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(128, 128, 120, 0.16);
+      color: inherit;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">EthanDev.</a>
+
+      <div class="header-right">
+        <nav id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="projects.html" class="nav-link active-page">Projects</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="highlights.html" class="nav-link">Highlights</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-top">
+    <div class="dossier-shell">
+      <!-- Top Breadcrumb Bar -->
+      <div class="dossier-topbar">
+        <span class="dossier-crumb">PROJECTS / 04_BREADCRAFT · PATCH v1</span>
+        <a href="projects.html" class="dossier-back">← Back to Projects</a>
+      </div>
+
+      <!-- Oversized Index & Title Row -->
+      <div class="dossier-hero">
+        <div class="dossier-index">04</div>
+        <div class="dossier-title-block">
+          <div class="dossier-title-row">
+            <h1>Breadcraft</h1>
+            <span class="dossier-stamp">OFFLINE<br />MOBILE PWA<br />v1</span>
+          </div>
+          <p class="dossier-subtitle">
+            An all-in-one, offline-ready mobile web app for bakers, pastry chefs, and food business owners—styled with a minimalist liquid-glass warm bakery theme for recipe formulas, pantry expiration tracking, dynamic packaging costing, and customizable bake timers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Details Body: Left Specs + Right Preview Figure -->
+      <div class="dossier-body">
+        <div class="dossier-left">
+          <!-- 3-Column Hairline Spec Grid -->
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-col">
+              <div class="spec-heading">STACK &amp; RUNTIME</div>
+              <p class="spec-mono">HTML5 · CSS3 · Vanilla JS</p>
+              <p class="spec-sub">Service Worker + localStorage<br />Installable Mobile PWA</p>
+            </div>
+
+            <div class="dossier-spec-col">
+              <div class="spec-heading">CORE FILES</div>
+              <ul class="spec-file-list">
+                <li>index.html &amp; styles.css</li>
+                <li>app.js (36 KB logic)</li>
+                <li>sw.js (breadcraft-cache-v13)</li>
+                <li>manifest.json &amp; icons</li>
+              </ul>
+            </div>
+
+            <div class="dossier-spec-col">
+              <div class="spec-heading">CORE CAPABILITIES</div>
+              <ul class="spec-file-list">
+                <li>Direct g / kg / tbsp / tsp Units</li>
+                <li>Saved Recipes Library</li>
+                <li>Pantry Expiry Countdown</li>
+                <li>Dynamic Packaging &amp; Timers</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Architecture Notes -->
+          <div class="dossier-notes">
+            <div class="spec-heading">OFFLINE-FIRST BAKERY WORKFLOW</div>
+            <p>
+              <strong>Breadcraft</strong> runs entirely client-side with zero backend or external database, storing every saved recipe, pantry ingredient, expiration date, and custom timer preset locally in <strong>localStorage</strong>. A cache-first Service Worker (<strong>breadcraft-cache-v13</strong>) pre-caches the core shell and icons so the app opens instantaneously in standalone mobile mode even without internet access.
+            </p>
+          </div>
+
+          <!-- Detailed Features & Workflow Table (Strictly 3 Columns) -->
+          <div class="dossier-table-wrap">
+            <div class="spec-heading">MODULES &amp; TECHNICAL BREAKDOWN</div>
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Module / Feature</th>
+                  <th>Implementation</th>
+                  <th>Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Direct Formula &amp; Yield Engine</strong></td>
+                  <td><code>g / kg / tbsp / tsp Selector</code></td>
+                  <td>Lets bakers enter exact ingredient amounts without Baker's % mode, computing raw dough weight, estimated baked weight, and possible output (pcs)</td>
+                </tr>
+                <tr>
+                  <td><strong>Saved Recipes Library</strong></td>
+                  <td><code>localStorage CRUD</code></td>
+                  <td>Stores multiple recipes (formulas, scaling mode, costing, packaging, notes, and checklist steps) with Save, + New, Load, and Delete actions</td>
+                </tr>
+                <tr>
+                  <td><strong>Pantry-Linked Ingredient Picker</strong></td>
+                  <td><code>Auto-Cost &amp; Stock Sync</code></td>
+                  <td>Restricts recipe ingredients strictly to Pantry items (excluding Packaging), pulling cost-per-gram automatically and matching stock for deduction</td>
+                </tr>
+                <tr>
+                  <td><strong>Expiry Date Countdown</strong></td>
+                  <td><code>dd/mm/yyyy Date Logic</code></td>
+                  <td>Tracks exact pantry expiration dates with automatic day countdowns and color-coded status tags (Fresh, Use Soon, Expiring, Expired)</td>
+                </tr>
+                <tr>
+                  <td><strong>Dynamic Packaging &amp; Timers</strong></td>
+                  <td><code>Cost/Pack + Preset Engine</code></td>
+                  <td>Scales packaging cost dynamically by pack quantity and items made, paired with editable timer presets (Autolyse, Bulk Ferment, Proofing, Bake)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Icon Preview + Links -->
+        <aside class="dossier-right">
+          <figure class="dossier-figure">
+            <div class="dossier-img-frame">
+              <img src="assets/breadcraft-preview-clean.webp" alt="Breadcraft offline baking formula and pantry PWA preview" />
+            </div>
+            <figcaption>FIG. 04 — BREADCRAFT WARM BAKERY UI (v1)</figcaption>
+          </figure>
+
+          <a href="https://edeocampo9825.github.io/breadcraft/" target="_blank" rel="noopener noreferrer" class="btn-solid dossier-download-btn">
+            ↗ Open Breadcraft App
+          </a>
+
+          <a href="https://github.com/edeocampo9825/breadcraft" target="_blank" rel="noopener noreferrer" class="btn-outline dossier-download-btn">
+            View Source on GitHub
+          </a>
+
+          <p class="dossier-run-note">
+            Theme: Warm bakery cream (<code>#F6EFE6</code>) &amp; terracotta (<code>#C86432</code>). Clone <code>https://github.com/edeocampo9825/breadcraft.git</code> or launch via GitHub Pages.
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 4-Column Version History Table -->
+    <section class="content-section dossier-extra-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Patch Notes &amp; Changelog</div>
+          <h2>Breadcraft Version History</h2>
+          <p class="section-description">Initial v1 release breakdown of the Breadcraft offline PWA.</p>
+        </div>
+      </div>
+
+      <div class="dossier-table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Patch</th>
+              <th>Category</th>
+              <th>What Changed</th>
+              <th>Scope / Files</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="patch-tag">v1</span></td>
+              <td><strong>Initial Release — Direct Formula &amp; Yield Engine</strong></td>
+              <td>Launched Breadcraft as an offline-ready mobile PWA featuring direct <code>g</code>, <code>kg</code>, <code>tbsp</code>, and <code>tsp</code> measurements, raw dough weight, estimated baked weight, and possible output (pcs).</td>
+              <td><code>index.html, app.js</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1</span></td>
+              <td><strong>Saved Recipes &amp; Dynamic Packaging</strong></td>
+              <td>Added local multi-recipe library (Save, + New, Load, Delete) and dynamic packaging costing based on Cost per Pack, Pack Qty, and Made Items.</td>
+              <td><code>app.js, styles.css</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1</span></td>
+              <td><strong>Pantry Picker, Expiry &amp; Timers</strong></td>
+              <td>Linked recipe ingredients exclusively to Pantry stock with <code>dd/mm/yyyy</code> expiry countdowns and editable preset timers (Autolyse, Bulk Ferment, Proofing, Bake).</td>
+              <td><code>index.html, app.js</code></td>
+            </tr>
+            <tr>
+              <td><span class="patch-tag">v1</span></td>
+              <td><strong>Offline PWA Support</strong></td>
+              <td>Configured <code>manifest.json</code>, 192px/512px icons, and Service Worker caching (<code>breadcraft-cache-v13</code>) for standalone offline installs.</td>
+              <td><code>sw.js, manifest.json</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Ethan Harvey De Ocampo</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="highlights.html">Highlights</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

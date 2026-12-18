@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function syncActiveNav(pathname) {
     const file = pathname.split("/").pop() || "index.html";
-    const projectsGroup = ["projects.html", "mygame.html", "sti-notifier.html", "finora.html", "changelog.html"];
+    const projectsGroup = ["projects.html", "mygame.html", "sti-notifier.html", "finora.html", "breadcraft.html", "changelog.html"];
 
     navLinks.forEach((link) => {
       const linkHref = link.getAttribute("href");
@@ -489,6 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { label: "MyGame — Under Maintenance 🔒", hint: "Locked", action: () => alert("MyGame is temporarily locked while undergoing maintenance.") },
     { label: "STI Notifier — Multi-User PWA Dossier", hint: "Project 02", action: () => navigateTo("sti-notifier.html") },
     { label: "Finora — Offline Wallet Tracker (v1.2.0)", hint: "Project 03", action: () => navigateTo("finora.html") },
+    { label: "Breadcraft — Baking Formula & Pantry PWA (v1)", hint: "Project 04", action: () => navigateTo("breadcraft.html") },
     { label: "About Me — UMak BSCS & Skills", hint: "Page", action: () => navigateTo("about.html") },
     { label: "Highlights — Leadership & Recognition", hint: "Page", action: () => navigateTo("highlights.html") },
     { label: "Contact — Send a Message", hint: "Page", action: () => navigateTo("contact.html") },
