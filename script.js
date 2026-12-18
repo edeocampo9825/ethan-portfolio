@@ -1,6 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
   const EMAIL_ADDRESS = "ethanharveydeocampo.1@gmail.com";
   const rootEl = document.documentElement;
+  // Guard locked MyGame downloads & show maintenance notice on homepage
+  document.addEventListener("click", (e) => {
+    const lockedDownload = e.target.closest('a[href*="MyGame.zip"]');
+    if (lockedDownload) {
+      e.preventDefault();
+      alert("MyGame is currently locked and undergoing maintenance. Downloads are temporarily disabled.");
+      return;
+    }
+    const maintBtn = e.target.closest("[data-maintenance-notice]");
+    if (maintBtn) {
+      e.preventDefault();
+      alert(maintBtn.getAttribute("data-maintenance-notice"));
+    }
+  });
+
   // Ensure responsive.css is loaded on all pages (including About, Highlights, Contact, MyGame)
   if (!document.querySelector('link[href*="responsive.css"]')) {
     const respLink = document.createElement("link");
@@ -471,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const commands = [
     { label: "Home — Overview", hint: "Page", action: () => navigateTo("index.html") },
     { label: "Projects — All 8 Builds", hint: "Page", action: () => navigateTo("projects.html") },
-    { label: "MyGame — 1v1 C# Fighter Dossier", hint: "Project 01", action: () => navigateTo("mygame.html") },
+    { label: "MyGame — Under Maintenance 🔒", hint: "Locked", action: () => alert("MyGame is temporarily locked while undergoing maintenance.") },
     { label: "STI Notifier — Multi-User PWA Dossier", hint: "Project 02", action: () => navigateTo("sti-notifier.html") },
     { label: "Finora — Offline Wallet Tracker (v1.1.0)", hint: "Project 03", action: () => navigateTo("finora.html") },
     { label: "About Me — UMak BSCS & Skills", hint: "Page", action: () => navigateTo("about.html") },

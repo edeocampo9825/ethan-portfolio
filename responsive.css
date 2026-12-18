@@ -1,4 +1,25 @@
 /* =========================================================
+   LOCKED / UNDER MAINTENANCE PROJECT STATE (MyGame)
+   ========================================================= */
+.play-btn.locked-btn,
+button.locked-btn[disabled] {
+  opacity: 0.62 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  background: rgba(128, 128, 120, 0.16) !important;
+  color: inherit !important;
+  border: 1px solid rgba(128, 128, 120, 0.28) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.is-locked .project-preview img,
+.is-locked .featured-project-image img {
+  filter: grayscale(35%) brightness(0.88);
+  transition: filter 0.25s ease;
+}
+
+/* =========================================================
    2 COLUMNS x 4 ROWS PROJECT GRID (2 Cards Per Row, 4 Rows Down)
    ========================================================= */
 main .projects-section .projects-grid {
